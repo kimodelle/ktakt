@@ -185,7 +185,7 @@ Item {
         anchors.fill: parent
         anchors.margins: Kirigami.Units.gridUnit
         // No top margin of its own: the header band below supplies the same
-        // inset as the Clock/Clock/Timer headers, so the title sits at the same
+        // inset as the Clock, Timer and Stopwatch headers, so the title sits at the same
         // height on every screen instead of a gridUnit lower.
         anchors.topMargin: 0
         spacing: Kirigami.Units.smallSpacing
