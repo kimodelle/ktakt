@@ -164,6 +164,9 @@ PlasmoidItem {
             // The switch always shows where the widget really is.
             Plasmoid.configuration.trayIcon = root.inSystemTray;
         }
+        // Leftover duplicate sections from an older move are repaired at the
+        // next Plasma start; this only notices them, it never edits the layout.
+        root.runPlacement("watch");
         // Startup signals must not look like the user flipping the switch.
         Qt.callLater(function() { root.placementReady = true });
     }
