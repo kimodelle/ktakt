@@ -31,7 +31,7 @@ Item {
         app.currentTab = index;
     }
 
-    readonly property var tabTitles: ["Alarm", "Clock", "Timer", "Stopwatch"]
+    readonly property var tabTitles: [i18n("Alarm"), i18n("Clock"), i18n("Timer"), i18n("Stopwatch")]
     readonly property var tabIcons: ["alarm", "clock", "timer", "stopwatch"]
     readonly property real margin: Kirigami.Units.gridUnit * 0.9
     readonly property real navHeight: Kirigami.Units.gridUnit * 3.4

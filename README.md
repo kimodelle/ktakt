@@ -97,16 +97,43 @@ The QML can be linted and tried without installing:
 make lint
 
 # Render the app pages to /tmp/plasma-clock-*.png
-QT_QPA_PLATFORM=offscreen qml dev/preview.qml
+QT_QPA_PLATFORM=offscreen qml6 dev/preview.qml
 
 # Behaviour checks (prints RESULT failures=0 when everything passes)
-QT_QPA_PLATFORM=offscreen qml dev/behavior.qml
+QT_QPA_PLATFORM=offscreen qml6 dev/behavior.qml
 
 # Placement helper checks on throwaway layouts (prints RESULT pass=<n> fail=0)
 bash dev/placement-check.sh
 ```
 
 `make package` builds `dist/ktakt-<version>.plasmoid` for a release.
+
+## Translations
+
+KTakt ships a German translation (`translate/de.po`). The compiled catalogs are
+bundled in the widget at
+`contents/locale/<lang>/LC_MESSAGES/plasma_applet_io.github.jbot.ktakt.mo`, which
+is where Plasma looks for an applet's own translations, so they work from a
+checkout install and from a `.plasmoid` file alike.
+
+Every user-visible string goes through `i18n()` (or `i18np()` for counts). Qt's
+own date, weekday and time formatting follows the system locale.
+
+After changing strings, rebuild the template and the catalogs (needs gettext):
+
+```sh
+make i18n
+```
+
+That extracts the messages into `translate/ktakt.pot`, merges them into each
+`translate/*.po`, and compiles the `.mo` files into `contents/locale/`. To add a
+language, copy the template and translate it:
+
+```sh
+cp translate/ktakt.pot translate/fr.po
+# edit translate/fr.po, then:
+make i18n
+```
 
 ## Credits
 

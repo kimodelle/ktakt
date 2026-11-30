@@ -5,6 +5,27 @@
 
 .pragma library
 
+// A library script cannot call the QML i18n() functions itself, so the applet
+// hands them in once at startup and every string below goes through them.
+var translate = null;
+
+function setTranslator(fn) {
+    translate = fn || null;
+}
+
+function tr(text, arg1, arg2) {
+    if (!translate) {
+        if (arg2 !== undefined) {
+            return String(text).replace("%1", arg1).replace("%2", arg2);
+        }
+        if (arg1 !== undefined) {
+            return String(text).replace("%1", arg1);
+        }
+        return text;
+    }
+    return translate(text, arg1, arg2);
+}
+
 function pad2(n) {
     n = Math.floor(n);
     return n < 10 ? "0" + n : "" + n;
@@ -130,19 +151,19 @@ function dayNames() {
 
 function repeatSummary(days) {
     if (!days || days.length === 0) {
-        return "Once";
+        return tr("Once");
     }
     if (days.length === 7) {
-        return "Every day";
+        return tr("Every day");
     }
     var sorted = days.slice(0).sort(function (a, b) {
         return a - b;
     });
     if (sorted.join(",") === "1,2,3,4,5") {
-        return "Weekdays";
+        return tr("Weekdays");
     }
     if (sorted.join(",") === "0,6") {
-        return "Weekends";
+        return tr("Weekends");
     }
     var names = dayNames();
     var out = [];
@@ -172,14 +193,14 @@ function nextAlarmDate(alarm, now) {
 function gapText(ms) {
     var mins = Math.round(ms / 60000);
     if (mins <= 0) {
-        return "less than a minute";
+        return tr("less than a minute");
     }
     if (mins < 60) {
-        return mins + " min";
+        return tr("%1 min", mins);
     }
     var hours = Math.floor(mins / 60);
     var rest = mins % 60;
-    return hours + " hr" + (rest > 0 ? " " + rest + " min" : "");
+    return tr("%1 hr", hours) + (rest > 0 ? " " + tr("%1 min", rest) : "");
 }
 
 function nextAlarmText(list, now) {
@@ -203,7 +224,7 @@ function nextAlarmText(list, now) {
     if (!best) {
         return "";
     }
-    return "Alarm in " + gapText(best.getTime() - now.getTime());
+    return tr("Alarm in %1", gapText(best.getTime() - now.getTime()));
 }
 
 function repeatSecondsText(seconds) {
@@ -230,24 +251,24 @@ function fileName(path) {
 function prettyName(path) {
     var name = fileName(path).replace(/[-_]+/g, " ").trim();
     if (name.length === 0) {
-        return "Sound";
+        return tr("Sound");
     }
     return name.charAt(0).toUpperCase() + name.substring(1);
 }
 
 function soundSummary(config) {
     if (!config || !config.path) {
-        return "No sound selected";
+        return tr("No sound selected");
     }
     var name = config.name && config.name.length > 0 ? config.name : fileName(config.path);
     if (config.kind === "file") {
         if (config.indefinite) {
-            return name + " · loops until Stop or Snooze";
+            return tr("%1 · loops until Stop or Snooze", name);
         }
         var plays = Math.max(1, Math.round(Number(config.plays) || 1));
-        return name + " · plays " + plays + (plays === 1 ? " time" : " times");
+        return name + " · " + (plays === 1 ? tr("plays once") : tr("plays %1 times", plays));
     }
-    return name + " · repeats every " + repeatSecondsText(config.repeat);
+    return tr("%1 · repeats every %2", name, repeatSecondsText(config.repeat));
 }
 
 function timerText(ms, forceHours) {
@@ -320,13 +341,13 @@ function zoneDayLabel(dateTime, now) {
     var b = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var diff = Math.round((a.getTime() - b.getTime()) / 86400000);
     if (diff === 0) {
-        return "Today";
+        return tr("Today");
     }
     if (diff === 1) {
-        return "Tomorrow";
+        return tr("Tomorrow");
     }
     if (diff === -1) {
-        return "Yesterday";
+        return tr("Yesterday");
     }
     return "";
 }

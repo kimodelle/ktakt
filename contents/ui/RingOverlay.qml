@@ -94,15 +94,15 @@ Item {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Kirigami.Units.gridUnit * 2.4
                 text: overlay.engine && overlay.engine.ringKind === "timer"
-                    ? "Snooze 5 min"
-                    : "Snooze " + (overlay.engine ? overlay.engine.ringSnoozeMinutes : 10) + " min"
+                    ? i18n("Snooze 5 min")
+                    : i18n("Snooze %1 min", overlay.engine ? overlay.engine.ringSnoozeMinutes : 10)
                 onClicked: if (overlay.engine) overlay.engine.snooze()
             }
 
             QQC2.Button {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Kirigami.Units.gridUnit * 2.4
-                text: "Stop"
+                text: i18n("Stop")
                 highlighted: true
                 onClicked: if (overlay.engine) overlay.engine.stopRinging()
             }

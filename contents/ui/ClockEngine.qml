@@ -329,7 +329,7 @@ Item {
         ringAlarm = Util.clone(alarm);
         ringSnoozeMinutes = snoozeMinutes;
         ringTitle = Util.formatClock(alarm.hour, alarm.minute) + (Util.is24Hour() ? "" : " " + Util.meridiem(alarm.hour));
-        ringSubtitle = alarm.label && alarm.label.length > 0 ? alarm.label : "Alarm";
+        ringSubtitle = alarm.label && alarm.label.length > 0 ? alarm.label : i18n("Alarm");
         startSound(alarm.sound);
         ringing = true;
         alarmRang();
@@ -340,7 +340,7 @@ Item {
         ringAlarm = null;
         ringSnoozeMinutes = 5;
         ringTimerLabel = timer && timer.label ? String(timer.label) : "";
-        ringTitle = ringTimerLabel.length > 0 ? ringTimerLabel : "Timer";
+        ringTitle = ringTimerLabel.length > 0 ? ringTimerLabel : i18n("Timer");
         ringSubtitle = "";
         startSound(timerSound);
         ringing = true;

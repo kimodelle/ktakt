@@ -97,7 +97,7 @@ PlasmoidItem {
         var lines = [];
         if (engine.timerRunning) {
             var count = engine.runningTimerCount;
-            lines.push((count > 1 ? i18n("%1 timers", count) : i18n("Timer")) + " " + Util.timerText(engine.timerRemainingMs));
+            lines.push(i18np("%1 timer", "%1 timers", count) + " " + Util.timerText(engine.timerRemainingMs));
         }
         if (nextAlarmText.length > 0) {
             lines.push(nextAlarmText);
@@ -156,6 +156,14 @@ PlasmoidItem {
     property bool placementReady: false
 
     Component.onCompleted: {
+        // util.js is a library script and cannot call i18n() itself, so it gets
+        // the QML translation functions from here.
+        Util.setTranslator(function (text, arg1, arg2) {
+            if (arg2 !== undefined) {
+                return i18n(text, arg1, arg2);
+            }
+            return arg1 === undefined ? i18n(text) : i18n(text, arg1);
+        });
         // The switch shows where the widget really is; a pending move is the
         // helper's business, not the applet's.
         Plasmoid.configuration.trayIcon = root.inSystemTray;

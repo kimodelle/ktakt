@@ -184,14 +184,14 @@ Item {
 
                 QQC2.Label {
                     Layout.fillWidth: true
-                    text: "Alarm sound"
+                    text: i18n("Alarm sound")
                     color: Kirigami.Theme.textColor
                     font.pixelSize: Kirigami.Theme.defaultFont.pixelSize * 1.35
                     font.weight: Font.Medium
                 }
 
                 QQC2.Button {
-                    text: sheet.engine && sheet.engine.previewing ? "Stop" : "Preview"
+                    text: sheet.engine && sheet.engine.previewing ? i18n("Stop") : i18n("Preview")
                     icon.name: sheet.engine && sheet.engine.previewing ? "media-playback-stop" : "media-playback-start"
                     enabled: sheet.draft.path !== undefined && sheet.draft.path !== ""
                     onClicked: {
@@ -207,7 +207,7 @@ Item {
                 }
 
                 QQC2.Button {
-                    text: "Done"
+                    text: i18n("Done")
                     highlighted: true
                     onClicked: {
                         if (sheet.engine) {
@@ -226,10 +226,10 @@ Item {
                 onCurrentIndexChanged: sheet.setMode(currentIndex)
 
                 QQC2.TabButton {
-                    text: "System sounds"
+                    text: i18n("System sounds")
                 }
                 QQC2.TabButton {
-                    text: "My files (mp3 / mp4)"
+                    text: i18n("My files (mp3 / mp4)")
                 }
             }
 
@@ -245,8 +245,8 @@ Item {
                     QQC2.Label {
                         Layout.fillWidth: true
                         text: sheet.systemRows.length === 0
-                            ? "No system notification sounds were found in /usr/share/sounds. Use the “My files” tab to pick an mp3 or mp4."
-                            : "Notification sounds installed on this system:"
+                            ? i18n("No system notification sounds were found in /usr/share/sounds. Use the “My files” tab to pick an mp3 or mp4.")
+                            : i18n("Notification sounds installed on this system:")
                         color: Kirigami.Theme.textColor
                         opacity: 0.55
                         font.pixelSize: Kirigami.Theme.smallFont.pixelSize
@@ -336,7 +336,7 @@ Item {
 
                         QQC2.Label {
                             Layout.fillWidth: true
-                            text: "Repeat interval: " + Util.repeatSecondsText(sheet.draft.repeat || 1)
+                            text: i18n("Repeat interval: %1", Util.repeatSecondsText(sheet.draft.repeat || 1))
                             color: Kirigami.Theme.textColor
                             font.pixelSize: Kirigami.Theme.defaultFont.pixelSize
                         }
@@ -344,7 +344,7 @@ Item {
                         QQC2.ToolButton {
                             icon.name: sheet.repeatOpen ? "arrow-down" : "arrow-right"
                             display: QQC2.AbstractButton.IconOnly
-                            Accessible.name: "Repeat interval"
+                            Accessible.name: i18n("Repeat interval")
                             onClicked: {
                                 sheet.repeatTouched = true;
                                 sheet.repeatOpen = !sheet.repeatOpen;
@@ -376,7 +376,7 @@ Item {
                     QQC2.Label {
                         Layout.fillWidth: true
                         visible: sheet.repeatOpen
-                        text: "The notification sound is played again at this interval until you tap Snooze or Stop."
+                        text: i18n("The notification sound is played again at this interval until you tap Snooze or Stop.")
                         color: Kirigami.Theme.textColor
                         opacity: 0.55
                         font.pixelSize: Kirigami.Theme.smallFont.pixelSize
@@ -390,7 +390,7 @@ Item {
 
                     QQC2.Button {
                         Layout.fillWidth: true
-                        text: "Choose mp3 or mp4 file…"
+                        text: i18n("Choose mp3 or mp4 file…")
                         icon.name: "document-open"
                         onClicked: fileDialog.open()
                     }
@@ -399,7 +399,7 @@ Item {
                         Layout.fillWidth: true
                         text: sheet.draft.kind === "file" && sheet.draft.path
                             ? sheet.draft.path
-                            : "No file selected"
+                            : i18n("No file selected")
                         color: Kirigami.Theme.textColor
                         opacity: 0.55
                         font.pixelSize: Kirigami.Theme.smallFont.pixelSize
@@ -428,7 +428,7 @@ Item {
 
                         QQC2.Label {
                             Layout.fillWidth: true
-                            text: "Times to play"
+                            text: i18n("Times to play")
                             color: Kirigami.Theme.textColor
                         }
 
@@ -443,7 +443,7 @@ Item {
                     }
 
                     QQC2.CheckBox {
-                        text: "Play indefinitely"
+                        text: i18n("Play indefinitely")
                         checked: sheet.draft.indefinite === true
                         onToggled: sheet.patch({ indefinite: checked, kind: "file" })
                     }
@@ -451,8 +451,8 @@ Item {
                     QQC2.Label {
                         Layout.fillWidth: true
                         text: sheet.draft.indefinite === true
-                            ? "The file loops until you tap Stop or Snooze."
-                            : "The file is played the chosen number of times, then the alarm stops by itself."
+                            ? i18n("The file loops until you tap Stop or Snooze.")
+                            : i18n("The file is played the chosen number of times, then the alarm stops by itself.")
                         color: Kirigami.Theme.textColor
                         opacity: 0.55
                         font.pixelSize: Kirigami.Theme.smallFont.pixelSize
@@ -465,12 +465,12 @@ Item {
 
     FileDialog {
         id: fileDialog
-        title: "Choose an alarm sound"
+        title: i18n("Choose an alarm sound")
         fileMode: FileDialog.OpenFile
         nameFilters: [
-            "Audio files (*.mp3 *.m4a *.aac *.wav *.ogg *.oga *.opus *.flac)",
-            "Video files (*.mp4 *.m4v *.webm *.mkv)",
-            "All files (*)"
+            i18n("Audio files (*.mp3 *.m4a *.aac *.wav *.ogg *.oga *.opus *.flac)"),
+            i18n("Video files (*.mp4 *.m4v *.webm *.mkv)"),
+            i18n("All files (*)")
         ]
         onAccepted: sheet.chooseFile(selectedFile)
     }

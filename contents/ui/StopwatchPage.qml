@@ -61,11 +61,11 @@ Item {
 
                             QQC2.TextField {
                                 Layout.fillWidth: true
-                                placeholderText: "Stopwatch " + (card.index + 1)
+                                placeholderText: i18n("Stopwatch %1", card.index + 1)
                                 text: card.state.label || ""
                                 background: null
                                 font.pixelSize: Kirigami.Theme.smallFont.pixelSize
-                                Accessible.name: "Stopwatch name"
+                                Accessible.name: i18n("Stopwatch name")
                                 onEditingFinished: if (page.engine) {
                                     page.engine.setStopwatchLabel(card.index, text.trim());
                                 }
@@ -73,7 +73,7 @@ Item {
 
                             QQC2.Label {
                                 visible: card.state.laps.length > 0
-                                text: card.state.laps.length + (card.state.laps.length === 1 ? " lap" : " laps")
+                                text: i18np("%1 lap", "%1 laps", card.state.laps.length)
                                 color: Kirigami.Theme.textColor
                                 opacity: 0.4
                                 font.pixelSize: Kirigami.Theme.smallFont.pixelSize
@@ -95,7 +95,7 @@ Item {
 
                             QQC2.Button {
                                 implicitHeight: Kirigami.Units.gridUnit * 2.1
-                                text: card.running ? "Pause" : "Start"
+                                text: card.running ? i18n("Pause") : i18n("Start")
                                 icon.name: card.running ? "chronometer-pause" : "chronometer-start"
                                 highlighted: !card.running
                                 onClicked: {
@@ -112,7 +112,7 @@ Item {
 
                             QQC2.Button {
                                 implicitHeight: Kirigami.Units.gridUnit * 2.1
-                                text: card.running ? "Lap" : "Reset"
+                                text: card.running ? i18n("Lap") : i18n("Reset")
                                 icon.name: card.running ? "chronometer-lap" : "chronometer-reset"
                                 enabled: card.running || card.started
                                 onClicked: {
@@ -139,7 +139,7 @@ Item {
 
                                 QQC2.Label {
                                     Layout.fillWidth: true
-                                    text: "Lap " + (index + 1)
+                                    text: i18n("Lap %1", index + 1)
                                     color: Kirigami.Theme.textColor
                                     opacity: 0.55
                                     font.pixelSize: Kirigami.Theme.smallFont.pixelSize

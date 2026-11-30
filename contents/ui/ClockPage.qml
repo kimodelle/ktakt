@@ -228,7 +228,7 @@ Item {
                     QQC2.ToolButton {
                         icon.name: "delete"
                         display: QQC2.AbstractButton.IconOnly
-                        Accessible.name: "Remove clock"
+                        Accessible.name: i18n("Remove clock")
                         onClicked: if (page.engine) page.engine.removeWorldClock(cityRow.modelData.zone)
                     }
                 }
@@ -243,25 +243,25 @@ Item {
                     id: rowMenu
 
                     QQC2.MenuItem {
-                        text: "Rename…"
+                        text: i18n("Rename…")
                         icon.name: "edit-rename"
                         onTriggered: page.openRename("world", cityRow.modelData.city, cityRow.modelData.zone)
                     }
                     QQC2.MenuItem {
-                        text: "Move up"
+                        text: i18n("Move up")
                         icon.name: "go-up"
                         enabled: cityRow.index > 0
                         onTriggered: if (page.engine) page.engine.moveWorldClock(cityRow.modelData.zone, -1)
                     }
                     QQC2.MenuItem {
-                        text: "Move down"
+                        text: i18n("Move down")
                         icon.name: "go-down"
                         enabled: cityRow.index < clockList.count - 1
                         onTriggered: if (page.engine) page.engine.moveWorldClock(cityRow.modelData.zone, 1)
                     }
                     QQC2.MenuSeparator {}
                     QQC2.MenuItem {
-                        text: "Remove"
+                        text: i18n("Remove")
                         icon.name: "edit-delete"
                         onTriggered: if (page.engine) page.engine.removeWorldClock(cityRow.modelData.zone)
                     }
@@ -272,7 +272,7 @@ Item {
         QQC2.Button {
             Layout.fillWidth: true
             Layout.bottomMargin: Kirigami.Units.gridUnit * 0.75
-            text: "Add city"
+            text: i18n("Add city")
             icon.name: "list-add"
             onClicked: page.addSheetOpen = true
         }
@@ -282,12 +282,12 @@ Item {
         id: homeMenu
 
         QQC2.MenuItem {
-            text: "Rename clock…"
+            text: i18n("Rename clock…")
             icon.name: "edit-rename"
             onTriggered: page.openRename("home", page.homeCity, "")
         }
         QQC2.MenuItem {
-            text: "Remove clock"
+            text: i18n("Remove clock")
             icon.name: "edit-delete"
             onTriggered: if (page.engine) page.engine.setHomeVisible(false)
         }
@@ -330,13 +330,13 @@ Item {
 
                     QQC2.Label {
                         Layout.fillWidth: true
-                        text: "Add city"
+                        text: i18n("Add city")
                         color: Kirigami.Theme.textColor
                         font.pixelSize: Kirigami.Theme.defaultFont.pixelSize * 1.3
                     }
 
                     QQC2.Button {
-                        text: "Close"
+                        text: i18n("Close")
                         onClicked: page.addSheetOpen = false
                     }
                 }
@@ -344,7 +344,7 @@ Item {
                 QQC2.ItemDelegate {
                     Layout.fillWidth: true
                     visible: page.engine && !page.engine.homeVisible
-                    text: "Local clock (" + page.homeCity + ")"
+                    text: i18n("Local clock (%1)", page.homeCity)
                     icon.name: "clock"
                     onClicked: {
                         if (page.engine) {
@@ -413,7 +413,7 @@ Item {
 
                 QQC2.Label {
                     Layout.fillWidth: true
-                    text: page.renameTarget === "home" ? "Rename clock" : "Rename world clock"
+                    text: page.renameTarget === "home" ? i18n("Rename clock") : i18n("Rename world clock")
                     color: Kirigami.Theme.textColor
                     font.pixelSize: Kirigami.Theme.defaultFont.pixelSize * 1.15
                 }
@@ -421,7 +421,7 @@ Item {
                 QQC2.TextField {
                     id: renameField
                     Layout.fillWidth: true
-                    placeholderText: "Clock name"
+                    placeholderText: i18n("Clock name")
                     onAccepted: page.commitRename()
                 }
 
@@ -431,13 +431,13 @@ Item {
 
                     QQC2.Button {
                         Layout.fillWidth: true
-                        text: "Cancel"
+                        text: i18n("Cancel")
                         onClicked: page.renameOpen = false
                     }
 
                     QQC2.Button {
                         Layout.fillWidth: true
-                        text: "Save"
+                        text: i18n("Save")
                         highlighted: true
                         enabled: renameField.text.trim().length > 0
                         onClicked: page.commitRename()

@@ -102,7 +102,7 @@ Item {
         QQC2.Label {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
-            text: "No alarms"
+            text: i18n("No alarms")
             color: Kirigami.Theme.textColor
             opacity: 0.8
             font.pixelSize: Kirigami.Theme.defaultFont.pixelSize * 1.2
@@ -111,7 +111,7 @@ Item {
         QQC2.Label {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
-            text: "Tap the + button to add an alarm"
+            text: i18n("Tap the + button to add an alarm")
             color: Kirigami.Theme.textColor
             opacity: 0.45
             font.pixelSize: Kirigami.Theme.smallFont.pixelSize

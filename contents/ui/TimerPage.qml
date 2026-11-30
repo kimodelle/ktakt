@@ -52,11 +52,11 @@ Item {
     readonly property string dialStatus: {
         if (page.singleActive) {
             if (page.singleTimer.running) {
-                return "Running";
+                return i18n("Running");
             }
-            return page.singleLeft < page.singleTimer.totalMs ? "Paused" : "Ready";
+            return page.singleLeft < page.singleTimer.totalMs ? i18n("Paused") : i18n("Ready");
         }
-        return page.typedSeconds > 0 ? "Ready" : "Set a duration";
+        return page.typedSeconds > 0 ? i18n("Ready") : i18n("Set a duration");
     }
 
     function pressDigit(digit) {
@@ -133,8 +133,8 @@ Item {
                     }
                     readonly property bool running: card.modelData.running === true
                     readonly property string status: card.running
-                        ? "Running"
-                        : (card.leftMs >= card.modelData.totalMs ? "Ready" : "Paused")
+                        ? i18n("Running")
+                        : (card.leftMs >= card.modelData.totalMs ? i18n("Ready") : i18n("Paused"))
 
                     ColumnLayout {
                         id: cardColumn
@@ -148,11 +148,11 @@ Item {
 
                             QQC2.TextField {
                                 Layout.fillWidth: true
-                                placeholderText: "Timer " + (card.index + 1)
+                                placeholderText: i18n("Timer %1", card.index + 1)
                                 text: card.modelData.label || ""
                                 background: null
                                 font.pixelSize: Kirigami.Theme.smallFont.pixelSize
-                                Accessible.name: "Timer name"
+                                Accessible.name: i18n("Timer name")
                                 onEditingFinished: if (page.engine) {
                                     page.engine.setTimerLabelAt(card.index, text.trim());
                                 }
@@ -168,7 +168,7 @@ Item {
                             QQC2.ToolButton {
                                 icon.name: "edit-delete"
                                 display: QQC2.AbstractButton.IconOnly
-                                Accessible.name: "Remove timer"
+                                Accessible.name: i18n("Remove timer")
                                 onClicked: if (page.engine) {
                                     page.engine.removeTimerAt(card.index);
                                 }
@@ -194,7 +194,7 @@ Item {
 
                             QQC2.Button {
                                 implicitHeight: Kirigami.Units.gridUnit * 2.1
-                                text: card.running ? "Pause" : "Resume"
+                                text: card.running ? i18n("Pause") : i18n("Resume")
                                 enabled: card.running || card.leftMs > 0
                                 highlighted: !card.running
                                 onClicked: {
@@ -219,7 +219,7 @@ Item {
 
                             QQC2.Button {
                                 implicitHeight: Kirigami.Units.gridUnit * 2.1
-                                text: "Reset"
+                                text: i18n("Reset")
                                 onClicked: if (page.engine) {
                                     page.engine.resetTimerAt(card.index);
                                 }
@@ -234,9 +234,9 @@ Item {
                 Layout.fillWidth: true
                 Layout.topMargin: Kirigami.Units.smallSpacing
                 visible: page.singleActive
-                placeholderText: "Timer name (optional)"
+                placeholderText: i18n("Timer name (optional)")
                 text: page.singleTimer ? (page.singleTimer.label || "") : ""
-                Accessible.name: "Timer name"
+                Accessible.name: i18n("Timer name")
                 onEditingFinished: if (page.engine) {
                     page.engine.setTimerLabelAt(0, text.trim());
                 }
@@ -328,7 +328,7 @@ Item {
                 QQC2.Button {
                     Layout.fillWidth: true
                     Layout.preferredHeight: Kirigami.Units.gridUnit * 2.2
-                    text: "Reset"
+                    text: i18n("Reset")
                     icon.name: "chronometer-reset"
                     onClicked: page.clearSingle()
                 }
@@ -346,7 +346,7 @@ Item {
                 QQC2.Button {
                     Layout.fillWidth: true
                     Layout.preferredHeight: Kirigami.Units.gridUnit * 2.2
-                    text: page.singleTimer && page.singleTimer.running ? "Pause" : "Resume"
+                    text: page.singleTimer && page.singleTimer.running ? i18n("Pause") : i18n("Resume")
                     icon.name: page.singleTimer && page.singleTimer.running ? "chronometer-pause" : "chronometer-start"
                     highlighted: true
                     onClicked: {
@@ -365,7 +365,7 @@ Item {
             QQC2.Label {
                 Layout.fillWidth: true
                 visible: page.singleMode && page.timerList.length > 1
-                text: "Other timers are still running. Switch to Multiple timers in Settings to see them."
+                text: i18n("Other timers are still running. Switch to Multiple timers in Settings to see them.")
                 color: Kirigami.Theme.textColor
                 opacity: 0.55
                 font.pixelSize: Kirigami.Theme.smallFont.pixelSize
@@ -380,7 +380,7 @@ Item {
 
                 QQC2.Label {
                     visible: !page.singleMode && page.timerList.length > 0
-                    text: "New timer"
+                    text: i18n("New timer")
                     color: Kirigami.Theme.textColor
                     opacity: 0.6
                     font.pixelSize: Kirigami.Theme.smallFont.pixelSize
@@ -410,23 +410,23 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Kirigami.Units.gridUnit * 1.9
                         icon.name: "edit-clear"
-                        Accessible.name: "Delete digit"
+                        Accessible.name: i18n("Delete digit")
                         onClicked: page.backspace()
                     }
                 }
 
                 QQC2.TextField {
                     Layout.fillWidth: true
-                    placeholderText: "Name (optional)"
+                    placeholderText: i18n("Name (optional)")
                     text: page.pendingLabel
-                    Accessible.name: "Timer name"
+                    Accessible.name: i18n("Timer name")
                     onTextEdited: page.pendingLabel = text
                 }
 
                 QQC2.Button {
                     Layout.fillWidth: true
                     Layout.preferredHeight: Kirigami.Units.gridUnit * 2.4
-                    text: "Start"
+                    text: i18n("Start")
                     highlighted: true
                     enabled: page.typedSeconds > 0
                     onClicked: page.startTypedTimer()
@@ -435,7 +435,7 @@ Item {
                 QQC2.Button {
                     Layout.fillWidth: true
                     visible: !page.singleMode && page.timerList.length > 0
-                    text: "Cancel"
+                    text: i18n("Cancel")
                     onClicked: page.cancelSetup()
                 }
             }
@@ -443,14 +443,14 @@ Item {
             QQC2.Button {
                 Layout.fillWidth: true
                 visible: !page.setupVisible && !page.singleMode && page.timerList.length > 0
-                text: "New timer"
+                text: i18n("New timer")
                 icon.name: "list-add"
                 onClicked: page.showSetup = true
             }
 
             QQC2.Button {
                 Layout.fillWidth: true
-                text: page.engine ? "Sound: " + Util.soundSummary(page.engine.timerSound) : "Sound"
+                text: page.engine ? i18n("Sound: %1", Util.soundSummary(page.engine.timerSound)) : i18n("Sound")
                 icon.name: "audio-volume-high"
                 onClicked: timerSoundSheet.open()
             }

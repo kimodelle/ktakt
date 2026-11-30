@@ -8,14 +8,18 @@ CONFIG  := $(or $(XDG_CONFIG_HOME),$(HOME)/.config)
 STATE   := $(or $(XDG_STATE_HOME),$(HOME)/.local/state)
 HOOK    := $(CONFIG)/plasma-workspace/env/ktakt-placement.sh
 
-.PHONY: check lint stage install upgrade uninstall clean-state package clean
+.PHONY: check lint i18n stage install upgrade uninstall clean-state package clean
 
 check: lint
 
 lint:
 	qmllint contents/ui/*.qml contents/config/*.qml
 
-stage:
+# Template, .po merge and the .mo catalogs Plasma loads from the package.
+i18n:
+	sh translate/update.sh
+
+stage: i18n
 	rm -rf build/package
 	mkdir -p build/package
 	cp -r metadata.json contents build/package/
@@ -35,7 +39,7 @@ clean-state:
 	rm -f $(HOOK)
 	rm -rf $(STATE)/ktakt
 
-package: lint
+package: lint i18n
 	mkdir -p dist
 	rm -f $(PACKAGE)
 	python3 -m zipfile -c $(PACKAGE) metadata.json contents

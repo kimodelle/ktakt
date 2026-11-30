@@ -40,7 +40,7 @@ KCM.SimpleKCM {
             stepSize: 5
             editable: true
             textFromValue: function (value) {
-                return i18n("%1%", value);
+                return i18n("%1 %", value);
             }
         }
 

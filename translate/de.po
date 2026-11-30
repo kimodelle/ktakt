@@ -1,0 +1,541 @@
+# German translation of KTakt.
+# SPDX-FileCopyrightText: 2026 jBot
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ktakt\n"
+"Report-Msgid-Bugs-To: https://github.com/kimodelle/ktakt/issues\n"
+"POT-Creation-Date: 2026-11-30 05:27-0600\n"
+"PO-Revision-Date: 2026-11-30 12:00+0000\n"
+"Last-Translator: jBot <jbot@users.noreply.github.com>\n"
+"Language-Team: German <kde-i18n-de@kde.org>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: contents/ui/AlarmEditor.qml:223 contents/ui/ClockApp.qml:34
+#: contents/ui/ClockEngine.qml:332
+msgid "Alarm"
+msgstr "Wecker"
+
+#: contents/ui/AlarmEditor.qml:470
+msgid "Repeat"
+msgstr "Wiederholen"
+
+#: contents/ui/AlarmEditor.qml:497
+msgid "Name"
+msgstr "Name"
+
+#: contents/ui/AlarmEditor.qml:505
+msgid "Alarm name (optional)"
+msgstr "Weckername (optional)"
+
+#: contents/ui/AlarmEditor.qml:507
+msgid "Alarm name"
+msgstr "Weckername"
+
+#: contents/ui/AlarmEditor.qml:523 contents/ui/TimerPage.qml:453
+#: contents/ui/util.js:254
+msgid "Sound"
+msgstr "Ton"
+
+#: contents/ui/AlarmEditor.qml:553
+msgid "Snooze length"
+msgstr "Schlummerdauer"
+
+#: contents/ui/AlarmEditor.qml:567 contents/ui/util.js:199
+#: contents/ui/util.js:203
+msgid "%1 min"
+msgstr "%1 Min."
+
+#: contents/ui/AlarmEditor.qml:583 contents/ui/ClockPage.qml:440
+msgid "Save"
+msgstr "Speichern"
+
+#: contents/ui/AlarmPage.qml:105
+msgid "No alarms"
+msgstr "Keine Wecker"
+
+#: contents/ui/AlarmPage.qml:114
+msgid "Tap the + button to add an alarm"
+msgstr "Mit + einen Wecker hinzufügen"
+
+#: contents/ui/ClockApp.qml:34 contents/ui/main.qml:60
+msgid "Clock"
+msgstr "Uhr"
+
+#: contents/ui/ClockApp.qml:34 contents/ui/ClockEngine.qml:343
+#: contents/ui/main.qml:50 contents/config/config.qml:22
+msgid "Timer"
+msgstr "Timer"
+
+#: contents/ui/ClockApp.qml:34 contents/ui/main.qml:55
+msgid "Stopwatch"
+msgstr "Stoppuhr"
+
+#: contents/ui/ClockApp.qml:86
+msgid "Back to the clock"
+msgstr "Zurück zur Uhr"
+
+#: contents/ui/ClockPage.qml:231 contents/ui/ClockPage.qml:290
+msgid "Remove clock"
+msgstr "Uhr entfernen"
+
+#: contents/ui/ClockPage.qml:246
+msgid "Rename…"
+msgstr "Umbenennen…"
+
+#: contents/ui/ClockPage.qml:251
+msgid "Move up"
+msgstr "Nach oben"
+
+#: contents/ui/ClockPage.qml:257
+msgid "Move down"
+msgstr "Nach unten"
+
+#: contents/ui/ClockPage.qml:264
+msgid "Remove"
+msgstr "Entfernen"
+
+#: contents/ui/ClockPage.qml:275 contents/ui/ClockPage.qml:333
+msgid "Add city"
+msgstr "Stadt hinzufügen"
+
+#: contents/ui/ClockPage.qml:285
+msgid "Rename clock…"
+msgstr "Uhr umbenennen…"
+
+#: contents/ui/ClockPage.qml:339
+msgid "Close"
+msgstr "Schließen"
+
+#: contents/ui/ClockPage.qml:347
+msgid "Local clock (%1)"
+msgstr "Ortszeit (%1)"
+
+#: contents/ui/ClockPage.qml:416
+msgid "Rename clock"
+msgstr "Uhr umbenennen"
+
+#: contents/ui/ClockPage.qml:416
+msgid "Rename world clock"
+msgstr "Weltuhr umbenennen"
+
+#: contents/ui/ClockPage.qml:424
+msgid "Clock name"
+msgstr "Name der Uhr"
+
+#: contents/ui/ClockPage.qml:434 contents/ui/TimerPage.qml:438
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: contents/ui/configAlarms.qml:25
+msgid "Default snooze length:"
+msgstr "Standard-Schlummerdauer:"
+
+#: contents/ui/configAlarms.qml:30
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "%1 Minute"
+msgstr[1] "%1 Minuten"
+
+#: contents/ui/configAlarms.qml:37
+msgid "Alarm volume:"
+msgstr "Weckerlautstärke:"
+
+#: contents/ui/configAlarms.qml:43
+msgid "%1 %"
+msgstr "%1 %"
+
+#: contents/ui/configAlarms.qml:49
+msgid ""
+"Each alarm chooses its own sound, repeat interval or play count in the alarm "
+"editor."
+msgstr ""
+"Ton, Wiederholungsintervall und Wiedergabeanzahl stellst du für jeden Wecker "
+"im Wecker-Editor ein."
+
+#: contents/ui/configGeneral.qml:27
+msgid "Same as Clock tab"
+msgstr "Wie im Reiter „Uhr“"
+
+#: contents/ui/configGeneral.qml:87
+msgid "Time format:"
+msgstr "Zeitformat:"
+
+#: contents/ui/configGeneral.qml:92 contents/ui/configTimer.qml:69
+msgid "System default"
+msgstr "Systemstandard"
+
+#: contents/ui/configGeneral.qml:99
+msgid "12-hour"
+msgstr "12 Stunden"
+
+#: contents/ui/configGeneral.qml:106
+msgid "24-hour"
+msgstr "24 Stunden"
+
+#: contents/ui/configGeneral.qml:113
+msgid "Front clock:"
+msgstr "Uhr auf dem Desktop:"
+
+#: contents/ui/configGeneral.qml:131
+msgid ""
+"The desktop widget can show the same city as the Clock tab or a different "
+"one."
+msgstr ""
+"Das Desktop-Widget kann dieselbe Stadt wie der Reiter „Uhr“ oder eine andere "
+"anzeigen."
+
+#: contents/ui/configGeneral.qml:145
+msgid "Show digital clock"
+msgstr "Digitale Uhr anzeigen"
+
+#: contents/ui/configGeneral.qml:161
+msgid "Show analogue clock"
+msgstr "Analoge Uhr anzeigen"
+
+#: contents/ui/configGeneral.qml:176
+msgid ""
+"The desktop widget shows one clock face; selecting one clears the other."
+msgstr ""
+"Das Desktop-Widget zeigt nur ein Zifferblatt; die Auswahl des einen hebt das "
+"andere auf."
+
+#: contents/ui/configGeneral.qml:189
+msgid "Show KTakt in the system tray"
+msgstr "KTakt in der Systemablage anzeigen"
+
+#: contents/ui/configGeneral.qml:196
+msgid ""
+"Unchecking puts KTakt on the panel and checking puts it in the system tray. "
+"Plasma cannot move a widget while it is running, so the move happens the "
+"next time Plasma starts: log out and back in to see it. Nothing restarts "
+"now, and until then KTakt stays where it is so this window and its popup "
+"keep working. Alarms, timers and settings travel with it."
+msgstr ""
+"Ohne Häkchen sitzt KTakt im Panel, mit Häkchen in der Systemablage. Plasma "
+"kann ein Widget nicht verschieben, während es läuft, daher erfolgt der Umzug "
+"beim nächsten Plasma-Start: melde dich ab und wieder an, um ihn zu sehen. "
+"Jetzt wird nichts neu gestartet, und bis dahin bleibt KTakt, wo es ist, "
+"damit dieses Fenster und sein Popup weiter funktionieren. Wecker, Timer und "
+"Einstellungen ziehen mit um."
+
+#: contents/ui/configTimer.qml:80
+msgid "Timer mode:"
+msgstr "Timer-Modus:"
+
+#: contents/ui/configTimer.qml:83
+msgid "Single timer"
+msgstr "Einzelner Timer"
+
+#: contents/ui/configTimer.qml:89
+msgid "Multiple timers"
+msgstr "Mehrere Timer"
+
+#: contents/ui/configTimer.qml:96
+msgid ""
+"A single timer is replaced when you start a new one. Multiple timers run "
+"side by side."
+msgstr ""
+"Ein einzelner Timer wird ersetzt, sobald du einen neuen startest. Mehrere "
+"Timer laufen nebeneinander."
+
+#: contents/ui/configTimer.qml:104
+msgid "Timer sound:"
+msgstr "Timer-Ton:"
+
+#: contents/ui/configTimer.qml:138
+msgid "Repeat interval:"
+msgstr "Wiederholungsintervall:"
+
+#: contents/ui/configTimer.qml:160
+msgid "A timer sound repeats at this interval until you stop it."
+msgstr "Ein Timer-Ton wird in diesem Abstand wiederholt, bis du ihn stoppst."
+
+#: contents/ui/DesktopClock.qml:75
+msgid "Configure Clock"
+msgstr "Uhr einrichten"
+
+#: contents/ui/DesktopClock.qml:174
+msgid "FUNCTIONS"
+msgstr "FUNKTIONEN"
+
+#: contents/ui/main.qml:45 contents/config/config.qml:17
+msgid "Alarms"
+msgstr "Wecker"
+
+#: contents/ui/main.qml:100
+msgid "%1 timer"
+msgid_plural "%1 timers"
+msgstr[0] "%1 Timer"
+msgstr[1] "%1 Timer"
+
+#: contents/ui/RingOverlay.qml:97
+msgid "Snooze 5 min"
+msgstr "5 Min. schlummern"
+
+#: contents/ui/RingOverlay.qml:98
+msgid "Snooze %1 min"
+msgstr "%1 Min. schlummern"
+
+#: contents/ui/RingOverlay.qml:105 contents/ui/SoundSheet.qml:194
+msgid "Stop"
+msgstr "Stopp"
+
+#: contents/ui/SoundSheet.qml:187
+msgid "Alarm sound"
+msgstr "Weckerton"
+
+#: contents/ui/SoundSheet.qml:194
+msgid "Preview"
+msgstr "Anhören"
+
+#: contents/ui/SoundSheet.qml:210
+msgid "Done"
+msgstr "Fertig"
+
+#: contents/ui/SoundSheet.qml:229
+msgid "System sounds"
+msgstr "Systemtöne"
+
+#: contents/ui/SoundSheet.qml:232
+msgid "My files (mp3 / mp4)"
+msgstr "Eigene Dateien (mp3/mp4)"
+
+#: contents/ui/SoundSheet.qml:248
+msgid ""
+"No system notification sounds were found in /usr/share/sounds. Use the “My "
+"files” tab to pick an mp3 or mp4."
+msgstr ""
+"In /usr/share/sounds wurden keine Benachrichtigungstöne gefunden. Wähle im "
+"Reiter „Eigene Dateien“ eine mp3- oder mp4-Datei."
+
+#: contents/ui/SoundSheet.qml:249
+msgid "Notification sounds installed on this system:"
+msgstr "Installierte Benachrichtigungstöne:"
+
+#: contents/ui/SoundSheet.qml:339
+msgid "Repeat interval: %1"
+msgstr "Wiederholungsintervall: %1"
+
+#: contents/ui/SoundSheet.qml:347
+msgid "Repeat interval"
+msgstr "Wiederholungsintervall"
+
+#: contents/ui/SoundSheet.qml:379
+msgid ""
+"The notification sound is played again at this interval until you tap Snooze "
+"or Stop."
+msgstr ""
+"Der Benachrichtigungston wird in diesem Abstand erneut abgespielt, bis du "
+"auf Schlummern oder Stopp tippst."
+
+#: contents/ui/SoundSheet.qml:393
+msgid "Choose mp3 or mp4 file…"
+msgstr "mp3- oder mp4-Datei wählen…"
+
+#: contents/ui/SoundSheet.qml:402
+msgid "No file selected"
+msgstr "Keine Datei gewählt"
+
+#: contents/ui/SoundSheet.qml:431
+msgid "Times to play"
+msgstr "Wiedergaben"
+
+#: contents/ui/SoundSheet.qml:446
+msgid "Play indefinitely"
+msgstr "Endlos abspielen"
+
+#: contents/ui/SoundSheet.qml:454
+msgid "The file loops until you tap Stop or Snooze."
+msgstr "Die Datei wird wiederholt, bis du auf Stopp oder Schlummern tippst."
+
+#: contents/ui/SoundSheet.qml:455
+msgid ""
+"The file is played the chosen number of times, then the alarm stops by "
+"itself."
+msgstr ""
+"Die Datei wird so oft wie gewählt abgespielt, danach endet der Wecker von "
+"selbst."
+
+#: contents/ui/SoundSheet.qml:468
+msgid "Choose an alarm sound"
+msgstr "Weckerton wählen"
+
+#: contents/ui/SoundSheet.qml:471
+msgid "Audio files (*.mp3 *.m4a *.aac *.wav *.ogg *.oga *.opus *.flac)"
+msgstr "Audiodateien (*.mp3 *.m4a *.aac *.wav *.ogg *.oga *.opus *.flac)"
+
+#: contents/ui/SoundSheet.qml:472
+msgid "Video files (*.mp4 *.m4v *.webm *.mkv)"
+msgstr "Videodateien (*.mp4 *.m4v *.webm *.mkv)"
+
+#: contents/ui/SoundSheet.qml:473
+msgid "All files (*)"
+msgstr "Alle Dateien (*)"
+
+#: contents/ui/StopwatchPage.qml:64
+msgid "Stopwatch %1"
+msgstr "Stoppuhr %1"
+
+#: contents/ui/StopwatchPage.qml:68
+msgid "Stopwatch name"
+msgstr "Name der Stoppuhr"
+
+#: contents/ui/StopwatchPage.qml:76
+msgid "%1 lap"
+msgid_plural "%1 laps"
+msgstr[0] "%1 Runde"
+msgstr[1] "%1 Runden"
+
+#: contents/ui/StopwatchPage.qml:98 contents/ui/TimerPage.qml:197
+#: contents/ui/TimerPage.qml:349
+msgid "Pause"
+msgstr "Pause"
+
+#: contents/ui/StopwatchPage.qml:98 contents/ui/TimerPage.qml:429
+msgid "Start"
+msgstr "Start"
+
+#: contents/ui/StopwatchPage.qml:115
+msgid "Lap"
+msgstr "Runde"
+
+#: contents/ui/StopwatchPage.qml:115 contents/ui/TimerPage.qml:222
+#: contents/ui/TimerPage.qml:331
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+#: contents/ui/StopwatchPage.qml:142
+msgid "Lap %1"
+msgstr "Runde %1"
+
+#: contents/ui/TimerPage.qml:55 contents/ui/TimerPage.qml:136
+msgid "Running"
+msgstr "Läuft"
+
+#: contents/ui/TimerPage.qml:57 contents/ui/TimerPage.qml:137
+msgid "Paused"
+msgstr "Pausiert"
+
+#: contents/ui/TimerPage.qml:57 contents/ui/TimerPage.qml:59
+#: contents/ui/TimerPage.qml:137
+msgid "Ready"
+msgstr "Bereit"
+
+#: contents/ui/TimerPage.qml:59
+msgid "Set a duration"
+msgstr "Dauer festlegen"
+
+#: contents/ui/TimerPage.qml:151
+msgid "Timer %1"
+msgstr "Timer %1"
+
+#: contents/ui/TimerPage.qml:155 contents/ui/TimerPage.qml:239
+#: contents/ui/TimerPage.qml:422
+msgid "Timer name"
+msgstr "Name des Timers"
+
+#: contents/ui/TimerPage.qml:171
+msgid "Remove timer"
+msgstr "Timer entfernen"
+
+#: contents/ui/TimerPage.qml:197 contents/ui/TimerPage.qml:349
+msgid "Resume"
+msgstr "Fortsetzen"
+
+#: contents/ui/TimerPage.qml:237
+msgid "Timer name (optional)"
+msgstr "Name des Timers (optional)"
+
+#: contents/ui/TimerPage.qml:368
+msgid ""
+"Other timers are still running. Switch to Multiple timers in Settings to see "
+"them."
+msgstr ""
+"Weitere Timer laufen noch. Stelle in den Einstellungen auf „Mehrere Timer“ "
+"um, um sie zu sehen."
+
+#: contents/ui/TimerPage.qml:383 contents/ui/TimerPage.qml:446
+msgid "New timer"
+msgstr "Neuer Timer"
+
+#: contents/ui/TimerPage.qml:413
+msgid "Delete digit"
+msgstr "Ziffer löschen"
+
+#: contents/ui/TimerPage.qml:420
+msgid "Name (optional)"
+msgstr "Name (optional)"
+
+#: contents/ui/TimerPage.qml:453
+msgid "Sound: %1"
+msgstr "Ton: %1"
+
+#: contents/ui/util.js:154
+msgid "Once"
+msgstr "Einmal"
+
+#: contents/ui/util.js:157
+msgid "Every day"
+msgstr "Täglich"
+
+#: contents/ui/util.js:163
+msgid "Weekdays"
+msgstr "Werktags"
+
+#: contents/ui/util.js:166
+msgid "Weekends"
+msgstr "Wochenende"
+
+#: contents/ui/util.js:196
+msgid "less than a minute"
+msgstr "weniger als eine Minute"
+
+#: contents/ui/util.js:203
+msgid "%1 hr"
+msgstr "%1 Std."
+
+#: contents/ui/util.js:227
+msgid "Alarm in %1"
+msgstr "Wecker in %1"
+
+#: contents/ui/util.js:261
+msgid "No sound selected"
+msgstr "Kein Ton gewählt"
+
+#: contents/ui/util.js:266
+msgid "%1 · loops until Stop or Snooze"
+msgstr "%1 · läuft bis Stopp oder Schlummern"
+
+#: contents/ui/util.js:269
+msgid "plays once"
+msgstr "wird einmal abgespielt"
+
+#: contents/ui/util.js:269
+msgid "plays %1 times"
+msgstr "wird %1-mal abgespielt"
+
+#: contents/ui/util.js:271
+msgid "%1 · repeats every %2"
+msgstr "%1 · wiederholt alle %2"
+
+#: contents/ui/util.js:344
+msgid "Today"
+msgstr "Heute"
+
+#: contents/ui/util.js:347
+msgid "Tomorrow"
+msgstr "Morgen"
+
+#: contents/ui/util.js:350
+msgid "Yesterday"
+msgstr "Gestern"
+
+#: contents/config/config.qml:12
+msgid "General"
+msgstr "Allgemein"

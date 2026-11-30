@@ -220,7 +220,7 @@ Item {
                 QQC2.Label {
                     id: titleLabel
                     Layout.fillWidth: true
-                    text: "Alarm"
+                    text: i18n("Alarm")
                     color: Kirigami.Theme.textColor
                     font.pixelSize: Math.round(Kirigami.Theme.defaultFont.pixelSize * 1.45)
                     font.weight: Font.Medium
@@ -467,7 +467,7 @@ Item {
                 }
 
                 QQC2.Label {
-                    text: "Repeat"
+                    text: i18n("Repeat")
                     color: Kirigami.Theme.textColor
                     opacity: 0.6
                     font.pixelSize: Kirigami.Theme.smallFont.pixelSize
@@ -494,7 +494,7 @@ Item {
 
                 QQC2.Label {
                     Layout.topMargin: Kirigami.Units.smallSpacing
-                    text: "Name"
+                    text: i18n("Name")
                     color: Kirigami.Theme.textColor
                     opacity: 0.6
                     font.pixelSize: Kirigami.Theme.smallFont.pixelSize
@@ -502,9 +502,9 @@ Item {
 
                 QQC2.TextField {
                     Layout.fillWidth: true
-                    placeholderText: "Alarm name (optional)"
+                    placeholderText: i18n("Alarm name (optional)")
                     text: editor.current.label !== undefined ? editor.current.label : ""
-                    Accessible.name: "Alarm name"
+                    Accessible.name: i18n("Alarm name")
                     onTextEdited: editor.patch({ label: text })
                 }
 
@@ -520,7 +520,7 @@ Item {
                             spacing: 0
 
                             QQC2.Label {
-                                text: "Sound"
+                                text: i18n("Sound")
                                 color: Kirigami.Theme.textColor
                             }
 
@@ -550,7 +550,7 @@ Item {
                     spacing: Kirigami.Units.smallSpacing
 
                     QQC2.Label {
-                        text: "Snooze length"
+                        text: i18n("Snooze length")
                         color: Kirigami.Theme.textColor
                     }
 
@@ -564,7 +564,7 @@ Item {
                             QQC2.Button {
                                 required property var modelData
                                 Layout.fillWidth: true
-                                text: modelData + " min"
+                                text: i18n("%1 min", modelData)
                                 checkable: true
                                 checked: editor.engine && editor.engine.snoozeMinutes === modelData
                                 onClicked: if (editor.engine) {
@@ -580,7 +580,7 @@ Item {
         QQC2.Button {
             Layout.fillWidth: true
             Layout.preferredHeight: Kirigami.Units.gridUnit * 2.4
-            text: "Save"
+            text: i18n("Save")
             highlighted: true
             onClicked: {
                 editor.saved(editor.current);

@@ -11,6 +11,16 @@ Window {
     color: "#1b1e20"
     title: "Clock preview"
 
+    // The applet's i18n() functions come from Plasma at runtime; this harness
+    // runs under plain qml6, so it supplies English stand-ins.
+    function i18n(text, arg1) {
+        return arg1 === undefined ? text : String(text).replace("%1", arg1);
+    }
+
+    function i18np(singular, plural, count) {
+        return String(count === 1 ? singular : plural).replace("%1", count);
+    }
+
     property var mock: ({})
     property int step: 0
 
