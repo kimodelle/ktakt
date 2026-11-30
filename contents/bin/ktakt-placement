@@ -7,10 +7,11 @@
 # A running Plasma shell cannot be asked to move a widget: the system tray keeps
 # its applets in a private containment that neither the scripting interface nor
 # D-Bus can address, there is no call that reloads a changed layout, and a
-# layout file written under a running shell is overwritten by it. So "defer"
-# writes the requested place to a marker and installs a session-start hook;
-# "apply" runs from that hook a moment before plasmashell reads the layout.
-# Nothing is restarted.
+# layout file written under a running shell is overwritten by it. So the
+# applet asks for a place ("defer" writes it to a marker) and a session-start
+# hook runs "apply" a moment before plasmashell reads the layout. Nothing is
+# restarted. "hook" makes sure that hook exists; it stays installed while KTakt
+# is, so every start also collapses leftover duplicate sections.
 #
 # The applet's whole layout section travels with it, so alarms, timers, clocks
 # and settings survive the move. Apply also collapses leftover sections back to
@@ -32,9 +33,11 @@ install_hook() {
     mkdir -p "$hookdir" || return 1
     {
         printf '#!/bin/sh\n'
-        printf '# Written by KTakt while a panel/tray move waits for the next\n'
-        printf '# Plasma start. Deleted again once the move has been applied.\n'
+        printf '# Written by KTakt: applies a pending panel/tray move and clears\n'
+        printf '# leftover duplicate sections before Plasma starts. Removed when\n'
+        printf '# KTakt is uninstalled (make uninstall); harmless if deleted.\n'
         printf '[ -x "%s" ] || exit 0\n' "$self"
+        printf 'mkdir -p "%s" 2>/dev/null\n' "$state"
         printf 'exec "%s" apply >>"%s/apply.log" 2>&1\n' "$self" "$state"
     } >"$hook" || return 1
     chmod 755 "$hook"
@@ -57,6 +60,12 @@ case "$1" in
             exit 1
         }
         ;;
+    hook)
+        install_hook || {
+            warn "cannot write $hook"
+            exit 1
+        }
+        ;;
     apply)
         # The hook runs before the shell; refusing while plasmashell owns the
         # layout also keeps a hand-run apply from racing it.
@@ -66,21 +75,21 @@ case "$1" in
         target=""
         [ -f "$marker" ] && target=$(head -n 1 "$marker")
         case "$target" in
-            panel | tray) ;;
+            panel | tray | "") ;;
             *)
-                # Nothing is pending (or the marker is junk): nothing to do.
-                rm -f "$marker" "$hook"
-                exit 0
+                # A junk marker means nothing is pending; still clean up below.
+                target=""
                 ;;
         esac
         exec 9>"$runtime/ktakt-placement.lock" || exit 1
         if command -v flock >/dev/null 2>&1; then
             flock -n 9 || exit 0
         fi
-        cp "$cfg" "$cfg.bak-ktakt-$(date +%s)" 2>/dev/null
         python3 - "$target" "$plugin" "$cfg" <<'PY'
 import re
+import shutil
 import sys
+import time
 
 target, plugin, cfg = sys.argv[1], sys.argv[2], sys.argv[3]
 
@@ -261,29 +270,35 @@ def panel_prefix():
     return None
 
 
-if target == "tray" and not tray:
-    print("ktakt-placement: this layout has no system tray applet", file=sys.stderr)
-    sys.exit(2)
-
-destination = tray if target == "tray" else panel_prefix()
-if not destination:
-    print("ktakt-placement: no panel or desktop containment to move into", file=sys.stderr)
-    sys.exit(2)
-
 if not roots:
-    print("ktakt-placement: no KTakt applet in the layout", file=sys.stderr)
-    sys.exit(2)
+    # Nothing to place or repair (the widget may have been removed).
+    sys.exit(0)
+
+if not target:
+    destination = None
+else:
+    if target == "tray" and not tray:
+        print("ktakt-placement: this layout has no system tray applet", file=sys.stderr)
+        sys.exit(2)
+    destination = tray if target == "tray" else panel_prefix()
+    if not destination:
+        print("ktakt-placement: no panel or desktop containment to move into", file=sys.stderr)
+        sys.exit(2)
 
 # Keep the instance already in the target, else the one with the most settings,
 # else the oldest (a duplicate the shell spawned later gets a higher id).
 primary = max(
     roots,
-    key=lambda item: (item[0] == destination, len(settings(*item)), -item[1]),
+    key=lambda item: (
+        destination is not None and item[0] == destination,
+        len(settings(*item)),
+        -item[1],
+    ),
 )
 parent, applet_id = primary
 source_parent = parent
 
-if parent != destination:
+if destination and parent != destination:
     relocate(parent, destination, applet_id)
     print("ktakt-placement: moved %s to the %s" % (applet_id, target))
     parent = destination
@@ -330,20 +345,31 @@ if tray_parts:
         if parent == tray:
             entries.append([tray_general, "[" + tray_general + "]\nextraItems=" + plugin + "\n\n"])
 
-open(cfg, "w", encoding="utf-8").write("".join(block for _, block in entries if block))
-print("ktakt-placement: %d KTakt instance, %d duplicate(s) removed" % (1, dropped))
+updated = "".join(block for _, block in entries if block)
+if updated == text:
+    # Every start runs this; a clean layout must not be rewritten.
+    sys.exit(0)
+
+if dropped:
+    print("ktakt-placement: removed %d duplicate(s)" % dropped)
+
+try:
+    shutil.copyfile(cfg, "%s.bak-ktakt-%d" % (cfg, time.time()))
+except OSError:
+    pass
+open(cfg, "w", encoding="utf-8").write(updated)
 PY
         status=$?
-        # Status 2 means the move can never work on this system (no system
-        # tray); retrying it every session would only keep the hook alive.
+        # Status 2 means the requested move can never work on this system (no
+        # system tray), so the request is dropped. The hook stays: it is what
+        # collapses duplicate sections at every start.
         if [ "$status" -eq 0 ] || [ "$status" -eq 2 ]; then
             rm -f "$marker"
-            rm -f "$hook"
         fi
         exit "$status"
         ;;
     *)
-        warn "usage: $0 defer panel|tray | apply"
+        warn "usage: $0 defer panel|tray | hook | apply"
         exit 2
         ;;
 esac

@@ -76,8 +76,8 @@ Right-click the widget → **Configure KTakt…**:
 - **Show KTakt in the system tray**: move the widget between the panel and the
   tray. The move is applied the next time Plasma starts (log out and back in);
   until then the widget stays where it is and keeps working. Leftover
-  duplicate sections from an older move are merged into the kept instance and
-  removed at the same time, so the layout always ends up with one KTakt.
+  duplicate sections are merged into the kept instance and removed at the next
+  Plasma start, so the layout always ends up with one KTakt.
 - **Alarms / Timer**: snooze length, ring volume and the default timer sound.
 
 The clock icon can also live in the notification area; Plasma lists it under

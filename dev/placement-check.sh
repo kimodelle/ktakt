@@ -37,9 +37,9 @@ run() {
         KTAKT_PLACEMENT_FORCE=1 sh "$helper" "$@"
 }
 
-clean_state() {
-    [ ! -f "$tmp/state/ktakt/placement" ] && [ ! -e "$tmp/plasma-workspace/env/ktakt-placement.sh" ]
-}
+marker_gone() { [ ! -f "$tmp/state/ktakt/placement" ]; }
+hook_present() { [ -x "$tmp/plasma-workspace/env/ktakt-placement.sh" ]; }
+backups() { ls "$tmp"/plasma-org.kde.plasma.desktop-appletsrc.bak-ktakt-* 2>/dev/null | wc -l; }
 
 count_roots() { grep -c "^plugin=io.github.jbot.ktakt$" "$cfg"; }
 ktakt_id() { grep -B2 "^plugin=io.github.jbot.ktakt$" "$cfg" | sed -n 's/.*\[\([0-9]*\)\]$/\1/p' | head -1; }
@@ -94,14 +94,15 @@ append_section() {
 fixture_tray
 run defer panel >/dev/null
 check "defer writes the marker" '[ "$(cat "$tmp/state/ktakt/placement")" = panel ]'
-check "defer installs the session hook" '[ -x "$tmp/plasma-workspace/env/ktakt-placement.sh" ]'
+check "defer installs the session hook" 'hook_present'
 run apply >/dev/null
 id=$(ktakt_id)
 check "applet moved to the panel" 'grep -q "^\[Containments\]\[2\]\[Applets\]\[$id\]$" "$cfg"'
 check "one instance after the move" '[ "$(count_roots)" -eq 1 ]'
 check "trayIcon false on the panel" 'grep -q "^trayIcon=false$" "$cfg"'
 check "plugin removed from extraItems" '! extra_items | grep -qx io.github.jbot.ktakt'
-check "marker and hook cleared" 'clean_state'
+check "marker cleared" 'marker_gone'
+check "hook stays installed" 'hook_present'
 
 # ------------------------------------------------------------ panel -> tray
 printf 'snoozeMinutes=17\n' >>"$cfg"
@@ -135,7 +136,63 @@ run defer tray >/dev/null
 cp "$cfg" "$tmp/before"
 run apply >/dev/null
 check "no-op leaves the layout identical" 'diff -q "$tmp/before" "$cfg" >/dev/null'
-check "no-op clears marker and hook" 'clean_state'
+check "no-op writes no backup" '[ "$(backups)" -eq 0 ]'
+check "no-op clears the marker" 'marker_gone'
+
+# ------------------------------------- saved duplicates are cleaned at start
+# The applet installs the hook; the next Plasma start applies it with no marker.
+fixture_tray
+run hook >/dev/null
+check "hook mode installs without a marker" 'hook_present && marker_gone'
+append_section "Containments][2][Applets][7][Applets" 902 "stopwatchJson=[1,2]"
+cp "$cfg" "$tmp/before"
+run apply >/dev/null
+check "start-time cleanup collapses saved duplicates" '[ "$(count_roots)" -eq 1 ]'
+check "start-time cleanup merges their settings" 'grep -q "^stopwatchJson=\[1,2\]$" "$cfg"'
+check "start-time cleanup writes a backup" '[ "$(backups)" -eq 1 ]'
+check "start-time cleanup clears no marker (there is none)" 'marker_gone'
+check "start-time cleanup keeps the hook" 'hook_present'
+
+cp "$cfg" "$tmp/after-first"
+run apply >/dev/null
+check "second start is a no-op" 'diff -q "$tmp/after-first" "$cfg" >/dev/null'
+check "second start adds no backup" '[ "$(backups)" -eq 1 ]'
+
+# A clean layout is never rewritten, even though the hook runs every start.
+fixture_tray
+run hook >/dev/null
+cp "$cfg" "$tmp/before"
+run apply >/dev/null
+check "clean start leaves the layout untouched" 'diff -q "$tmp/before" "$cfg" >/dev/null'
+check "clean start writes no backup" '[ "$(backups)" -eq 0 ]'
+
+# No KTakt in the layout at all: the hook stays, nothing is written.
+setup
+cat >"$cfg" <<'EOF'
+[Containments][2]
+plugin=org.kde.panel
+
+[Containments][2][Applets][7]
+plugin=org.kde.plasma.systemtray
+EOF
+run hook >/dev/null
+cp "$cfg" "$tmp/before"
+run apply >/dev/null
+status=$?
+check "start with no KTakt succeeds" '[ "$status" -eq 0 ]'
+check "start with no KTakt leaves the layout alone" 'diff -q "$tmp/before" "$cfg" >/dev/null'
+check "start with no KTakt keeps the hook" 'hook_present'
+
+# The hook must work when no marker ever created the state directory.
+fixture_tray
+run hook >/dev/null
+append_section "Containments][2][Applets][7][Applets" 905 "snoozeMinutes=9"
+rm -rf "$tmp/state"
+env XDG_CONFIG_HOME="$tmp" XDG_STATE_HOME="$tmp/state" XDG_RUNTIME_DIR="$tmp" \
+    KTAKT_PLACEMENT_FORCE=1 sh "$tmp/plasma-workspace/env/ktakt-placement.sh"
+status=$?
+check "hook runs without a state directory" '[ "$status" -eq 0 ] && [ "$(count_roots)" -eq 1 ]'
+check "hook creates its log directory" '[ -d "$tmp/state/ktakt" ]'
 
 # --------------------------------------------------------- desktop only
 fixture_desktop() {
@@ -166,7 +223,7 @@ check "desktop-only: apply succeeds" '[ "$status" -eq 0 ]'
 check "desktop-only: switch follows the place" 'grep -q "^trayIcon=false$" "$cfg"'
 check "desktop-only: one instance" '[ "$(count_roots)" -eq 1 ]'
 check "desktop-only: settings kept" 'grep -q "^snoozeMinutes=17$" "$cfg"'
-check "desktop-only: state cleared" 'clean_state'
+check "desktop-only: marker cleared, hook kept" 'marker_gone && hook_present'
 
 fixture_desktop
 cp "$cfg" "$tmp/before"
@@ -175,7 +232,7 @@ run apply >/dev/null
 status=$?
 check "desktop-only: tray target fails cleanly" '[ "$status" -eq 2 ]'
 check "desktop-only: tray target leaves layout alone" 'diff -q "$tmp/before" "$cfg" >/dev/null'
-check "desktop-only: tray target clears state" 'clean_state'
+check "desktop-only: tray target clears the marker" 'marker_gone && hook_present'
 
 # ------------------------------------------------------------ second panel
 setup

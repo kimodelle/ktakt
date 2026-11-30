@@ -159,6 +159,9 @@ PlasmoidItem {
         // The switch shows where the widget really is; a pending move is the
         // helper's business, not the applet's.
         Plasmoid.configuration.trayIcon = root.inSystemTray;
+        // Keep the session-start hook in place: it applies pending moves and
+        // collapses duplicate sections a layout may still carry.
+        root.runPlacement("hook");
         // Startup signals must not look like the user flipping the switch.
         Qt.callLater(function() { root.placementReady = true });
     }
