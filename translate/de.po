@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktakt\n"
 "Report-Msgid-Bugs-To: https://github.com/kimodelle/ktakt/issues\n"
-"POT-Creation-Date: 2026-11-30 05:33-0600\n"
+"POT-Creation-Date: 2026-11-30 05:38-0600\n"
 "PO-Revision-Date: 2026-11-30 13:00+0000\n"
 "Last-Translator: jBot <jbot@users.noreply.github.com>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
@@ -40,7 +40,7 @@ msgstr "Weckername"
 #: contents/ui/AlarmEditor.qml:523 contents/ui/TimerPage.qml:453
 #: contents/ui/util.js:285
 msgid "Sound"
-msgstr "Ton"
+msgstr "Klang"
 
 #: contents/ui/AlarmEditor.qml:553
 msgid "Snooze length"
@@ -57,7 +57,7 @@ msgstr "Speichern"
 
 #: contents/ui/AlarmPage.qml:105
 msgid "No alarms"
-msgstr "Noch keine Wecker"
+msgstr "Keine Wecker eingerichtet"
 
 #: contents/ui/AlarmPage.qml:114
 msgid "Tap the + button to add an alarm"
@@ -102,7 +102,7 @@ msgstr "Entfernen"
 
 #: contents/ui/ClockPage.qml:278 contents/ui/ClockPage.qml:336
 msgid "Add city"
-msgstr "Stadt hinzufügen"
+msgstr "Ort hinzufügen"
 
 #: contents/ui/ClockPage.qml:288
 msgid "Rename clock…"
@@ -166,7 +166,7 @@ msgstr "Wie im Reiter „Uhr“"
 msgid "Time format:"
 msgstr "Zeitformat:"
 
-#: contents/ui/configGeneral.qml:92 contents/ui/configTimer.qml:69
+#: contents/ui/configGeneral.qml:92
 msgid "System default"
 msgstr "Systemstandard"
 
@@ -207,7 +207,7 @@ msgstr ""
 
 #: contents/ui/configGeneral.qml:191
 msgid "Show KTakt in the system tray"
-msgstr "KTakt in der Systemablage anzeigen"
+msgstr "KTakt im Systemabschnitt anzeigen"
 
 #: contents/ui/configGeneral.qml:198
 msgid ""
@@ -217,12 +217,17 @@ msgid ""
 "now, and until then KTakt stays where it is so this window and its popup "
 "keep working. Alarms, timers and settings travel with it."
 msgstr ""
-"Ohne Häkchen sitzt KTakt im Panel, mit Häkchen in der Systemablage. Plasma "
-"kann ein Widget nicht verschieben, während es läuft, daher erfolgt der Umzug "
-"beim nächsten Plasma-Start: melde dich ab und wieder an, um ihn zu sehen. "
-"Jetzt wird nichts neu gestartet, und bis dahin bleibt KTakt, wo es ist, "
-"damit dieses Fenster und sein Popup weiter funktionieren. Wecker, Timer und "
-"Einstellungen ziehen mit um."
+"Ohne Häkchen sitzt KTakt in der Kontrollleiste, mit Häkchen im "
+"Systemabschnitt der Kontrollleiste. Plasma kann ein Widget nicht "
+"verschieben, während es läuft, daher erfolgt der Umzug beim nächsten Plasma-"
+"Start: melde dich ab und wieder an, um ihn zu sehen. Jetzt wird nichts neu "
+"gestartet, und bis dahin bleibt KTakt, wo es ist, damit dieses Fenster und "
+"sein Popup weiter funktionieren. Wecker, Timer und Einstellungen ziehen mit "
+"um."
+
+#: contents/ui/configTimer.qml:69
+msgid "Default sound"
+msgstr "Standardklang"
 
 #: contents/ui/configTimer.qml:80
 msgid "Timer mode:"
@@ -246,7 +251,7 @@ msgstr ""
 
 #: contents/ui/configTimer.qml:104
 msgid "Timer sound:"
-msgstr "Timer-Ton:"
+msgstr "Timer-Klang:"
 
 #: contents/ui/configTimer.qml:138
 msgid "Repeat interval:"
@@ -254,7 +259,7 @@ msgstr "Wiederholungsintervall:"
 
 #: contents/ui/configTimer.qml:160
 msgid "A timer sound repeats at this interval until you stop it."
-msgstr "Ein Timer-Ton wird in diesem Abstand wiederholt, bis du ihn stoppst."
+msgstr "Ein Timer-Klang wird in diesem Abstand wiederholt, bis du ihn stoppst."
 
 #: contents/ui/DesktopClock.qml:75
 msgid "Configure Clock"
@@ -288,11 +293,11 @@ msgstr "Stopp"
 
 #: contents/ui/SoundSheet.qml:187
 msgid "Alarm sound"
-msgstr "Weckerton"
+msgstr "Weckerklang"
 
 #: contents/ui/SoundSheet.qml:194
 msgid "Preview"
-msgstr "Anhören"
+msgstr "Probehören"
 
 #: contents/ui/SoundSheet.qml:210
 msgid "Done"
@@ -300,7 +305,7 @@ msgstr "Fertig"
 
 #: contents/ui/SoundSheet.qml:229
 msgid "System sounds"
-msgstr "Systemtöne"
+msgstr "Systemklänge"
 
 #: contents/ui/SoundSheet.qml:232
 msgid "My files (mp3 / mp4)"
@@ -311,12 +316,12 @@ msgid ""
 "No system notification sounds were found in /usr/share/sounds. Use the “My "
 "files” tab to pick an mp3 or mp4."
 msgstr ""
-"In /usr/share/sounds wurden keine Benachrichtigungstöne gefunden. Wähle im "
+"In /usr/share/sounds wurden keine Benachrichtigungsklänge gefunden. Wähle im "
 "Reiter „Eigene Dateien“ eine mp3- oder mp4-Datei."
 
 #: contents/ui/SoundSheet.qml:249
 msgid "Notification sounds installed on this system:"
-msgstr "Installierte Benachrichtigungstöne:"
+msgstr "Installierte Benachrichtigungsklänge:"
 
 #: contents/ui/SoundSheet.qml:339
 msgid "Repeat interval: %1"
@@ -331,7 +336,7 @@ msgid ""
 "The notification sound is played again at this interval until you tap Snooze "
 "or Stop."
 msgstr ""
-"Der Benachrichtigungston wird in diesem Abstand erneut abgespielt, bis du "
+"Der Benachrichtigungsklang wird in diesem Abstand erneut abgespielt, bis du "
 "auf Schlummern oder Stopp tippst."
 
 #: contents/ui/SoundSheet.qml:393
@@ -364,7 +369,7 @@ msgstr ""
 
 #: contents/ui/SoundSheet.qml:468
 msgid "Choose an alarm sound"
-msgstr "Weckerton wählen"
+msgstr "Weckerklang auswählen"
 
 #: contents/ui/SoundSheet.qml:471
 msgid "Audio files (*.mp3 *.m4a *.aac *.wav *.ogg *.oga *.opus *.flac)"
@@ -389,8 +394,8 @@ msgstr "Name der Stoppuhr"
 #: contents/ui/StopwatchPage.qml:76
 msgid "%1 lap"
 msgid_plural "%1 laps"
-msgstr[0] "%1 Runde"
-msgstr[1] "%1 Runden"
+msgstr[0] "%1 Zwischenzeit"
+msgstr[1] "%1 Zwischenzeiten"
 
 #: contents/ui/StopwatchPage.qml:98 contents/ui/TimerPage.qml:197
 #: contents/ui/TimerPage.qml:349
@@ -403,7 +408,7 @@ msgstr "Start"
 
 #: contents/ui/StopwatchPage.qml:115
 msgid "Lap"
-msgstr "Runde"
+msgstr "Zwischenzeit"
 
 #: contents/ui/StopwatchPage.qml:115 contents/ui/TimerPage.qml:222
 #: contents/ui/TimerPage.qml:331
@@ -412,7 +417,7 @@ msgstr "Zurücksetzen"
 
 #: contents/ui/StopwatchPage.qml:142
 msgid "Lap %1"
-msgstr "Runde %1"
+msgstr "Zwischenzeit %1"
 
 #: contents/ui/TimerPage.qml:55 contents/ui/TimerPage.qml:136
 msgid "Running"
@@ -474,7 +479,7 @@ msgstr "Name (optional)"
 
 #: contents/ui/TimerPage.qml:453
 msgid "Sound: %1"
-msgstr "Ton: %1"
+msgstr "Klang: %1"
 
 #: contents/ui/util.js:40
 msgid "Berlin"
@@ -606,15 +611,15 @@ msgstr "Auckland"
 
 #: contents/ui/util.js:185
 msgid "Once"
-msgstr "Einmal"
+msgstr "Nur einmal"
 
 #: contents/ui/util.js:188
 msgid "Every day"
-msgstr "Täglich"
+msgstr "Jeden Tag"
 
 #: contents/ui/util.js:194
 msgid "Weekdays"
-msgstr "Werktags"
+msgstr "Wochentags"
 
 #: contents/ui/util.js:197
 msgid "Weekends"
@@ -630,11 +635,11 @@ msgstr "%1 Std."
 
 #: contents/ui/util.js:258
 msgid "Alarm in %1"
-msgstr "Wecker in %1"
+msgstr "Wecker klingelt in %1"
 
 #: contents/ui/util.js:292
 msgid "No sound selected"
-msgstr "Kein Ton ausgewählt"
+msgstr "Kein Klang ausgewählt"
 
 #: contents/ui/util.js:297
 msgid "%1 · loops until Stop or Snooze"

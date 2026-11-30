@@ -66,7 +66,7 @@ KCM.SimpleKCM {
         id: nativeSounds
         onUpdated: function (list) {
             soundModel.clear();
-            soundModel.append({ path: "", name: i18n("System default") });
+            soundModel.append({ path: "", name: i18n("Default sound") });
             for (var i = 0; i < list.length; ++i) {
                 soundModel.append({ path: list[i].path, name: list[i].name });
             }
