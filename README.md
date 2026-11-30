@@ -132,8 +132,9 @@ After changing strings, rebuild the template and the catalogs (needs gettext):
 make i18n
 ```
 
-That extracts the messages into `translate/ktakt.pot`, merges them into each
-`translate/*.po`, and compiles the `.mo` files into `contents/locale/`. The
+That (`translate/build.sh`) extracts the messages into `translate/ktakt.pot`,
+merges them into each `translate/*.po`, and compiles the `.mo` files into
+`contents/locale/`. The
 build stops before compiling anything if a catalog has an untranslated or fuzzy
 message, so a new English string cannot reach a release with a translation that
 silently lacks it — a newly added language has to be complete before this

@@ -22,7 +22,7 @@ translations:
 
 # Template, .po merge and the .mo catalogs Plasma loads from the package.
 i18n:
-	sh translate/update.sh
+	sh translate/build.sh
 
 stage: i18n
 	rm -rf build/package

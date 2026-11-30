@@ -19,7 +19,7 @@ domain="plasma_applet_$id"
 pot="$dir/ktakt.pot"
 
 if [ -z "$id" ]; then
-    echo "translate/update.sh: no plugin Id in metadata.json" >&2
+    echo "translate/build.sh: no plugin Id in metadata.json" >&2
     exit 1
 fi
 
@@ -51,7 +51,7 @@ done
 if [ "$merged" = 1 ]; then
     if ! report=$(python3 dev/translation-check.py 2>&1); then
         printf '%s\n' "$report" >&2
-        echo "translate/update.sh: catalogs are incomplete, no .mo was written" >&2
+        echo "translate/build.sh: catalogs are incomplete, no .mo was written" >&2
         exit 1
     fi
 fi

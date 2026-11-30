@@ -11,7 +11,7 @@
 #   python3 dev/translation-check.py                 # translate/*.po
 #   python3 dev/translation-check.py --pot X a.po    # named catalogs
 #
-# Kept in step with translate/update.sh (same sources and xgettext keywords).
+# Kept in step with translate/build.sh (same sources and xgettext keywords).
 
 import glob
 import os
@@ -104,7 +104,7 @@ def key(entry):
 
 
 def fresh_template():
-    """Extract the sources with the same settings as translate/update.sh."""
+    """Extract the sources with the same settings as translate/build.sh."""
     handle, path = tempfile.mkstemp(suffix=".pot")
     os.close(handle)
     files = []
