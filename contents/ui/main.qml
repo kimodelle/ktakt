@@ -149,24 +149,16 @@ PlasmoidItem {
 
     // Plasma cannot move a running applet: the system tray keeps its applets in
     // a containment the scripting interface cannot reach, and the shell only
-    // reads the layout when it starts. So the switch records the request and a
-    // session-start hook applies it before the next Plasma start, without
-    // restarting the shell. The widget stays usable where it is until then.
-    readonly property string placement: root.inSystemTray ? "tray" : "panel"
+    // reads the layout when it starts. So the switch records the request in the
+    // helper's marker and a session-start hook applies it before the next
+    // Plasma start, without restarting the shell. Until then the widget stays
+    // where it is and keeps working.
     property bool placementReady: false
 
     Component.onCompleted: {
-        var pending = Plasmoid.configuration.pendingPlacement;
-        if (pending !== "") {
-            // A move the last session never applied is retried.
-            root.runPlacement("defer " + pending);
-        } else if (Plasmoid.configuration.trayIcon !== root.inSystemTray) {
-            // The switch always shows where the widget really is.
-            Plasmoid.configuration.trayIcon = root.inSystemTray;
-        }
-        // Leftover duplicate sections from an older move are repaired at the
-        // next Plasma start; this only notices them, it never edits the layout.
-        root.runPlacement("watch");
+        // The switch shows where the widget really is; a pending move is the
+        // helper's business, not the applet's.
+        Plasmoid.configuration.trayIcon = root.inSystemTray;
         // Startup signals must not look like the user flipping the switch.
         Qt.callLater(function() { root.placementReady = true });
     }
@@ -189,14 +181,7 @@ PlasmoidItem {
             if (!root.placementReady) {
                 return;
             }
-            var target = Plasmoid.configuration.trayIcon ? "tray" : "panel";
-            if (target === root.placement) {
-                Plasmoid.configuration.pendingPlacement = "";
-                root.runPlacement("cancel");
-            } else {
-                Plasmoid.configuration.pendingPlacement = target;
-                root.runPlacement("defer " + target);
-            }
+            root.runPlacement("defer " + (Plasmoid.configuration.trayIcon ? "tray" : "panel"));
         }
         function onSnoozeMinutesChanged() { engine.refreshSettings(); }
         function onRingVolumeChanged() { engine.refreshSettings(); }

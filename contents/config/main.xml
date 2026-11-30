@@ -62,8 +62,5 @@
         <entry name="trayIcon" type="Bool">
             <default>true</default>
         </entry>
-        <entry name="pendingPlacement" type="String">
-            <default></default>
-        </entry>
     </group>
 </kcfg>
