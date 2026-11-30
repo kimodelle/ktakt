@@ -53,7 +53,17 @@ kpackagetool6 --type Plasma/Applet --upgrade .
 Remove it:
 
 ```sh
+make uninstall
+```
+
+`make uninstall` also deletes the session-start hook and the pending-move
+marker a deferred panel/tray move would leave behind. Removing the package by
+hand instead:
+
+```sh
 kpackagetool6 --type Plasma/Applet --remove io.github.jbot.ktakt
+rm -f ~/.config/plasma-workspace/env/ktakt-placement.sh
+rm -rf ~/.local/state/ktakt
 ```
 
 ## Configuration
