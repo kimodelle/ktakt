@@ -94,7 +94,8 @@ The clock icon can also live in the notification area; Plasma lists it under
 The QML can be linted and tried without installing:
 
 ```sh
-make lint
+# QML lint and the translation check (both run before a release package)
+make check
 
 # Render the app pages to /tmp/plasma-clock-*.png
 QT_QPA_PLATFORM=offscreen qml6 dev/preview.qml
@@ -129,8 +130,18 @@ make i18n
 ```
 
 That extracts the messages into `translate/ktakt.pot`, merges them into each
-`translate/*.po`, and compiles the `.mo` files into `contents/locale/`. To add a
-language, copy the template and translate it:
+`translate/*.po`, and compiles the `.mo` files into `contents/locale/`.
+
+`make check` runs `dev/translation-check.py`, which fails when a message is
+untranslated or fuzzy, when a placeholder (`%1`, `%2`, …) is lost or invented,
+when a source string is missing from a catalog, or when `translate/ktakt.pot` is
+older than the sources — so a translation regression cannot reach a package:
+
+```sh
+python3 dev/translation-check.py
+```
+
+To add a language, copy the template and translate it:
 
 ```sh
 cp translate/ktakt.pot translate/fr.po

@@ -8,12 +8,17 @@ CONFIG  := $(or $(XDG_CONFIG_HOME),$(HOME)/.config)
 STATE   := $(or $(XDG_STATE_HOME),$(HOME)/.local/state)
 HOOK    := $(CONFIG)/plasma-workspace/env/ktakt-placement.sh
 
-.PHONY: check lint i18n stage install upgrade uninstall clean-state package clean
+.PHONY: check lint translations i18n stage install upgrade uninstall clean-state package clean
 
-check: lint
+check: lint translations
 
 lint:
 	qmllint contents/ui/*.qml contents/config/*.qml
+
+# Fails on untranslated or fuzzy messages, missing source strings, lost
+# placeholders, and a template older than the sources.
+translations:
+	python3 dev/translation-check.py
 
 # Template, .po merge and the .mo catalogs Plasma loads from the package.
 i18n:
@@ -39,7 +44,7 @@ clean-state:
 	rm -f $(HOOK)
 	rm -rf $(STATE)/ktakt
 
-package: lint i18n
+package: check i18n
 	mkdir -p dist
 	rm -f $(PACKAGE)
 	python3 -m zipfile -c $(PACKAGE) metadata.json contents
