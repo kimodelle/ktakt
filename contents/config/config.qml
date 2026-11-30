@@ -7,7 +7,17 @@ import QtQuick
 
 import org.kde.plasma.configuration
 
+import "../ui/util.js" as Util
+
 ConfigModel {
+    // util.js cannot call i18n() itself; the city labels in the pickers need it.
+    Component.onCompleted: Util.setTranslator(function (text, arg1, arg2) {
+        if (arg2 !== undefined) {
+            return i18n(text, arg1, arg2);
+        }
+        return arg1 === undefined ? i18n(text) : i18n(text, arg1);
+    })
+
     ConfigCategory {
         name: i18n("General")
         icon: "preferences-system"

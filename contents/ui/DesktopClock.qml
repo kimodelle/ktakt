@@ -93,7 +93,7 @@ Item {
         Text {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
-            text: desktop.cityName.toUpperCase()
+            text: Util.cityLabel(desktop.cityName).toUpperCase()
             color: Kirigami.Theme.textColor
             opacity: 0.55
             font.pixelSize: Math.max(9, Math.round(desktop.timeSize * 0.11))

@@ -24,7 +24,7 @@ KCM.SimpleKCM {
     property string cfg_frontZone: ""
 
     readonly property var timeFormatValues: ["system", "12", "24"]
-    readonly property var frontOptions: [{ city: i18n("Same as Clock tab"), zone: "" }].concat(Util.worldCities())
+    readonly property var frontOptions: [{ city: "", zone: "", label: i18n("Same as Clock tab") }].concat(Util.worldCities())
 
     function frontClockIndex() {
         if (!page.cfg_frontZone) {
@@ -117,11 +117,13 @@ KCM.SimpleKCM {
                 id: frontClockCombo
                 Layout.preferredWidth: Kirigami.Units.gridUnit * 16
                 model: page.frontOptions
-                textRole: "city"
+                textRole: "label"
                 currentIndex: page.frontClockIndex()
                 onActivated: {
+                    // The picker shows translated labels; the canonical city
+                    // name and the zone are what get saved.
                     var option = page.frontOptions[index];
-                    page.cfg_frontCity = option.zone === "" ? "" : option.city;
+                    page.cfg_frontCity = option.city;
                     page.cfg_frontZone = option.zone;
                 }
             }

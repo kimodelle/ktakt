@@ -116,8 +116,11 @@ bundled in the widget at
 is where Plasma looks for an applet's own translations, so they work from a
 checkout install and from a `.plasmoid` file alike.
 
-Every user-visible string goes through `i18n()` (or `i18np()` for counts). Qt's
-own date, weekday and time formatting follows the system locale.
+Every user-visible string goes through `i18n()` (or `i18np()` for counts), and
+so do the world-clock city names: the settings keep the canonical English name
+and the time zone, while the picker, the clock list and the desktop face show
+the catalog's label (Moscow → Moskau, Beijing → Peking). Qt's own date, weekday
+and time formatting follows the system locale.
 
 After changing strings, rebuild the template and the catalogs (needs gettext):
 

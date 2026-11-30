@@ -41,17 +41,20 @@ Item {
     function openRename(target, city, zone) {
         page.renameTarget = target;
         page.renameZone = zone;
-        renameField.text = city;
+        renameField.text = Util.cityLabel(city);
         page.renameOpen = true;
         renameField.forceActiveFocus();
         renameField.selectAll();
     }
 
     function commitRename() {
-        var name = renameField.text.trim();
-        if (name.length === 0 || !page.engine) {
+        var typed = renameField.text.trim();
+        if (typed.length === 0 || !page.engine) {
             return;
         }
+        // A known city keeps its canonical name in the settings, so its label
+        // can keep following the interface language; anything else is kept as typed.
+        var name = Util.canonicalCity(typed);
         if (page.renameTarget === "home") {
             var zone = "";
             for (var i = 0; i < page.cities.length; ++i) {
@@ -102,7 +105,7 @@ Item {
                     objectName: "homeCityLabel"
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
-                    text: page.homeCity.toUpperCase()
+                    text: Util.cityLabel(page.homeCity).toUpperCase()
                     color: Kirigami.Theme.textColor
                     opacity: 0.55
                     font.pixelSize: Math.max(9, Math.round(Kirigami.Theme.defaultFont.pixelSize * 0.9))
@@ -191,7 +194,7 @@ Item {
                         spacing: 0
 
                         QQC2.Label {
-                            text: cityRow.modelData.city
+                            text: Util.cityLabel(cityRow.modelData.city)
                             color: Kirigami.Theme.textColor
                             font.pixelSize: Kirigami.Theme.defaultFont.pixelSize * 1.15
                         }
@@ -344,7 +347,7 @@ Item {
                 QQC2.ItemDelegate {
                     Layout.fillWidth: true
                     visible: page.engine && !page.engine.homeVisible
-                    text: i18n("Local clock (%1)", page.homeCity)
+                                            text: i18n("Local clock (%1)", Util.cityLabel(page.homeCity))
                     icon.name: "clock"
                     onClicked: {
                         if (page.engine) {
@@ -366,7 +369,7 @@ Item {
                         required property var modelData
                         width: cityList.width
                         height: Kirigami.Units.gridUnit * 2.4
-                        text: cityDelegate.modelData.city
+                        text: cityDelegate.modelData.label
                         onClicked: {
                             if (page.engine) {
                                 page.engine.addWorldClock(cityDelegate.modelData);

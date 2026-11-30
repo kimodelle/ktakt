@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ktakt\n"
 "Report-Msgid-Bugs-To: https://github.com/kimodelle/ktakt/issues\n"
-"POT-Creation-Date: 2026-11-30 05:27-0600\n"
-"PO-Revision-Date: 2026-11-30 12:00+0000\n"
+"POT-Creation-Date: 2026-11-30 05:33-0600\n"
+"PO-Revision-Date: 2026-11-30 13:00+0000\n"
 "Last-Translator: jBot <jbot@users.noreply.github.com>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
@@ -38,7 +38,7 @@ msgid "Alarm name"
 msgstr "Weckername"
 
 #: contents/ui/AlarmEditor.qml:523 contents/ui/TimerPage.qml:453
-#: contents/ui/util.js:254
+#: contents/ui/util.js:285
 msgid "Sound"
 msgstr "Ton"
 
@@ -46,12 +46,12 @@ msgstr "Ton"
 msgid "Snooze length"
 msgstr "Schlummerdauer"
 
-#: contents/ui/AlarmEditor.qml:567 contents/ui/util.js:199
-#: contents/ui/util.js:203
+#: contents/ui/AlarmEditor.qml:567 contents/ui/util.js:230
+#: contents/ui/util.js:234
 msgid "%1 min"
 msgstr "%1 Min."
 
-#: contents/ui/AlarmEditor.qml:583 contents/ui/ClockPage.qml:440
+#: contents/ui/AlarmEditor.qml:583 contents/ui/ClockPage.qml:443
 msgid "Save"
 msgstr "Speichern"
 
@@ -68,7 +68,7 @@ msgid "Clock"
 msgstr "Uhr"
 
 #: contents/ui/ClockApp.qml:34 contents/ui/ClockEngine.qml:343
-#: contents/ui/main.qml:50 contents/config/config.qml:22
+#: contents/ui/main.qml:50 contents/config/config.qml:32
 msgid "Timer"
 msgstr "Timer"
 
@@ -80,55 +80,55 @@ msgstr "Stoppuhr"
 msgid "Back to the clock"
 msgstr "Zurück zur Uhr"
 
-#: contents/ui/ClockPage.qml:231 contents/ui/ClockPage.qml:290
+#: contents/ui/ClockPage.qml:234 contents/ui/ClockPage.qml:293
 msgid "Remove clock"
 msgstr "Uhr entfernen"
 
-#: contents/ui/ClockPage.qml:246
+#: contents/ui/ClockPage.qml:249
 msgid "Rename…"
 msgstr "Umbenennen…"
 
-#: contents/ui/ClockPage.qml:251
+#: contents/ui/ClockPage.qml:254
 msgid "Move up"
 msgstr "Nach oben"
 
-#: contents/ui/ClockPage.qml:257
+#: contents/ui/ClockPage.qml:260
 msgid "Move down"
 msgstr "Nach unten"
 
-#: contents/ui/ClockPage.qml:264
+#: contents/ui/ClockPage.qml:267
 msgid "Remove"
 msgstr "Entfernen"
 
-#: contents/ui/ClockPage.qml:275 contents/ui/ClockPage.qml:333
+#: contents/ui/ClockPage.qml:278 contents/ui/ClockPage.qml:336
 msgid "Add city"
 msgstr "Stadt hinzufügen"
 
-#: contents/ui/ClockPage.qml:285
+#: contents/ui/ClockPage.qml:288
 msgid "Rename clock…"
 msgstr "Uhr umbenennen…"
 
-#: contents/ui/ClockPage.qml:339
+#: contents/ui/ClockPage.qml:342
 msgid "Close"
 msgstr "Schließen"
 
-#: contents/ui/ClockPage.qml:347
+#: contents/ui/ClockPage.qml:350
 msgid "Local clock (%1)"
 msgstr "Ortszeit (%1)"
 
-#: contents/ui/ClockPage.qml:416
+#: contents/ui/ClockPage.qml:419
 msgid "Rename clock"
 msgstr "Uhr umbenennen"
 
-#: contents/ui/ClockPage.qml:416
+#: contents/ui/ClockPage.qml:419
 msgid "Rename world clock"
 msgstr "Weltuhr umbenennen"
 
-#: contents/ui/ClockPage.qml:424
+#: contents/ui/ClockPage.qml:427
 msgid "Clock name"
 msgstr "Name der Uhr"
 
-#: contents/ui/ClockPage.qml:434 contents/ui/TimerPage.qml:438
+#: contents/ui/ClockPage.qml:437 contents/ui/TimerPage.qml:438
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -182,7 +182,7 @@ msgstr "24-Stunden-Format"
 msgid "Front clock:"
 msgstr "Uhr auf dem Desktop:"
 
-#: contents/ui/configGeneral.qml:131
+#: contents/ui/configGeneral.qml:133
 msgid ""
 "The desktop widget can show the same city as the Clock tab or a different "
 "one."
@@ -190,26 +190,26 @@ msgstr ""
 "Das Desktop-Widget kann dieselbe Stadt wie der Reiter „Uhr“ oder eine andere "
 "anzeigen."
 
-#: contents/ui/configGeneral.qml:145
+#: contents/ui/configGeneral.qml:147
 msgid "Show digital clock"
 msgstr "Digitale Uhr anzeigen"
 
-#: contents/ui/configGeneral.qml:161
+#: contents/ui/configGeneral.qml:163
 msgid "Show analogue clock"
 msgstr "Analoge Uhr anzeigen"
 
-#: contents/ui/configGeneral.qml:176
+#: contents/ui/configGeneral.qml:178
 msgid ""
 "The desktop widget shows one clock face; selecting one clears the other."
 msgstr ""
 "Das Desktop-Widget zeigt nur ein Zifferblatt; die Auswahl des einen hebt die "
 "des anderen auf."
 
-#: contents/ui/configGeneral.qml:189
+#: contents/ui/configGeneral.qml:191
 msgid "Show KTakt in the system tray"
 msgstr "KTakt in der Systemablage anzeigen"
 
-#: contents/ui/configGeneral.qml:196
+#: contents/ui/configGeneral.qml:198
 msgid ""
 "Unchecking puts KTakt on the panel and checking puts it in the system tray. "
 "Plasma cannot move a widget while it is running, so the move happens the "
@@ -264,7 +264,7 @@ msgstr "Uhr einrichten"
 msgid "FUNCTIONS"
 msgstr "FUNKTIONEN"
 
-#: contents/ui/main.qml:45 contents/config/config.qml:17
+#: contents/ui/main.qml:45 contents/config/config.qml:27
 msgid "Alarms"
 msgstr "Wecker"
 
@@ -457,8 +457,8 @@ msgid ""
 "Other timers are still running. Switch to Multiple timers in Settings to see "
 "them."
 msgstr ""
-"Es laufen noch weitere Timer. Stelle in den Einstellungen auf „Mehrere Timer“, "
-"um sie zu sehen."
+"Es laufen noch weitere Timer. Stelle in den Einstellungen auf „Mehrere "
+"Timer“, um sie zu sehen."
 
 #: contents/ui/TimerPage.qml:383 contents/ui/TimerPage.qml:446
 msgid "New timer"
@@ -476,66 +476,194 @@ msgstr "Name (optional)"
 msgid "Sound: %1"
 msgstr "Ton: %1"
 
-#: contents/ui/util.js:154
+#: contents/ui/util.js:40
+msgid "Berlin"
+msgstr "Berlin"
+
+#: contents/ui/util.js:41
+msgid "London"
+msgstr "London"
+
+#: contents/ui/util.js:42
+msgid "Paris"
+msgstr "Paris"
+
+#: contents/ui/util.js:43
+msgid "Madrid"
+msgstr "Madrid"
+
+#: contents/ui/util.js:44
+msgid "Rome"
+msgstr "Rom"
+
+#: contents/ui/util.js:45
+msgid "Moscow"
+msgstr "Moskau"
+
+#: contents/ui/util.js:46
+msgid "Istanbul"
+msgstr "Istanbul"
+
+#: contents/ui/util.js:47
+msgid "New York"
+msgstr "New York"
+
+#: contents/ui/util.js:48
+msgid "Chicago"
+msgstr "Chicago"
+
+#: contents/ui/util.js:49
+msgid "Denver"
+msgstr "Denver"
+
+#: contents/ui/util.js:50
+msgid "Los Angeles"
+msgstr "Los Angeles"
+
+#: contents/ui/util.js:51
+msgid "Toronto"
+msgstr "Toronto"
+
+#: contents/ui/util.js:52
+msgid "Mexico City"
+msgstr "Mexiko-Stadt"
+
+#: contents/ui/util.js:53
+msgid "São Paulo"
+msgstr "São Paulo"
+
+#: contents/ui/util.js:54
+msgid "Buenos Aires"
+msgstr "Buenos Aires"
+
+#: contents/ui/util.js:55
+msgid "Honolulu"
+msgstr "Honolulu"
+
+#: contents/ui/util.js:56
+msgid "Cairo"
+msgstr "Kairo"
+
+#: contents/ui/util.js:57
+msgid "Lagos"
+msgstr "Lagos"
+
+#: contents/ui/util.js:58
+msgid "Johannesburg"
+msgstr "Johannesburg"
+
+#: contents/ui/util.js:59
+msgid "Dubai"
+msgstr "Dubai"
+
+#: contents/ui/util.js:60
+msgid "Karachi"
+msgstr "Karatschi"
+
+#: contents/ui/util.js:61
+msgid "Mumbai"
+msgstr "Mumbai"
+
+#: contents/ui/util.js:62
+msgid "Dhaka"
+msgstr "Dhaka"
+
+#: contents/ui/util.js:63
+msgid "Bangkok"
+msgstr "Bangkok"
+
+#: contents/ui/util.js:64
+msgid "Jakarta"
+msgstr "Jakarta"
+
+#: contents/ui/util.js:65
+msgid "Singapore"
+msgstr "Singapur"
+
+#: contents/ui/util.js:66
+msgid "Hong Kong"
+msgstr "Hongkong"
+
+#: contents/ui/util.js:67
+msgid "Beijing"
+msgstr "Peking"
+
+#: contents/ui/util.js:68
+msgid "Tokyo"
+msgstr "Tokio"
+
+#: contents/ui/util.js:69
+msgid "Seoul"
+msgstr "Seoul"
+
+#: contents/ui/util.js:70
+msgid "Sydney"
+msgstr "Sydney"
+
+#: contents/ui/util.js:71
+msgid "Auckland"
+msgstr "Auckland"
+
+#: contents/ui/util.js:185
 msgid "Once"
 msgstr "Einmal"
 
-#: contents/ui/util.js:157
+#: contents/ui/util.js:188
 msgid "Every day"
 msgstr "Täglich"
 
-#: contents/ui/util.js:163
+#: contents/ui/util.js:194
 msgid "Weekdays"
 msgstr "Werktags"
 
-#: contents/ui/util.js:166
+#: contents/ui/util.js:197
 msgid "Weekends"
 msgstr "Am Wochenende"
 
-#: contents/ui/util.js:196
+#: contents/ui/util.js:227
 msgid "less than a minute"
 msgstr "weniger als eine Minute"
 
-#: contents/ui/util.js:203
+#: contents/ui/util.js:234
 msgid "%1 hr"
 msgstr "%1 Std."
 
-#: contents/ui/util.js:227
+#: contents/ui/util.js:258
 msgid "Alarm in %1"
 msgstr "Wecker in %1"
 
-#: contents/ui/util.js:261
+#: contents/ui/util.js:292
 msgid "No sound selected"
 msgstr "Kein Ton ausgewählt"
 
-#: contents/ui/util.js:266
+#: contents/ui/util.js:297
 msgid "%1 · loops until Stop or Snooze"
 msgstr "%1 · läuft bis Stopp oder Schlummern"
 
-#: contents/ui/util.js:269
+#: contents/ui/util.js:300
 msgid "plays once"
 msgstr "wird einmal abgespielt"
 
-#: contents/ui/util.js:269
+#: contents/ui/util.js:300
 msgid "plays %1 times"
 msgstr "wird %1-mal abgespielt"
 
-#: contents/ui/util.js:271
+#: contents/ui/util.js:302
 msgid "%1 · repeats every %2"
 msgstr "%1 · wiederholt sich alle %2"
 
-#: contents/ui/util.js:344
+#: contents/ui/util.js:375
 msgid "Today"
 msgstr "Heute"
 
-#: contents/ui/util.js:347
+#: contents/ui/util.js:378
 msgid "Tomorrow"
 msgstr "Morgen"
 
-#: contents/ui/util.js:350
+#: contents/ui/util.js:381
 msgid "Yesterday"
 msgstr "Gestern"
 
-#: contents/config/config.qml:12
+#: contents/config/config.qml:22
 msgid "General"
 msgstr "Allgemein"

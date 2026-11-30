@@ -31,42 +31,73 @@ function pad2(n) {
     return n < 10 ? "0" + n : "" + n;
 }
 
-// Cities offered by the clock pickers.
+// Cities offered by the clock pickers. "city" is the canonical name stored in
+// the settings and matched against the saved clocks; "label" is what the
+// interface shows, translated in the catalog so the saved value stays the same
+// whatever the interface language is.
 function worldCities() {
     return [
-        { city: "Berlin", zone: "Europe/Berlin" },
-        { city: "London", zone: "Europe/London" },
-        { city: "Paris", zone: "Europe/Paris" },
-        { city: "Madrid", zone: "Europe/Madrid" },
-        { city: "Rome", zone: "Europe/Rome" },
-        { city: "Moscow", zone: "Europe/Moscow" },
-        { city: "Istanbul", zone: "Europe/Istanbul" },
-        { city: "New York", zone: "America/New_York" },
-        { city: "Chicago", zone: "America/Chicago" },
-        { city: "Denver", zone: "America/Denver" },
-        { city: "Los Angeles", zone: "America/Los_Angeles" },
-        { city: "Toronto", zone: "America/Toronto" },
-        { city: "Mexico City", zone: "America/Mexico_City" },
-        { city: "São Paulo", zone: "America/Sao_Paulo" },
-        { city: "Buenos Aires", zone: "America/Argentina/Buenos_Aires" },
-        { city: "Honolulu", zone: "Pacific/Honolulu" },
-        { city: "Cairo", zone: "Africa/Cairo" },
-        { city: "Lagos", zone: "Africa/Lagos" },
-        { city: "Johannesburg", zone: "Africa/Johannesburg" },
-        { city: "Dubai", zone: "Asia/Dubai" },
-        { city: "Karachi", zone: "Asia/Karachi" },
-        { city: "Mumbai", zone: "Asia/Kolkata" },
-        { city: "Dhaka", zone: "Asia/Dhaka" },
-        { city: "Bangkok", zone: "Asia/Bangkok" },
-        { city: "Jakarta", zone: "Asia/Jakarta" },
-        { city: "Singapore", zone: "Asia/Singapore" },
-        { city: "Hong Kong", zone: "Asia/Hong_Kong" },
-        { city: "Beijing", zone: "Asia/Shanghai" },
-        { city: "Tokyo", zone: "Asia/Tokyo" },
-        { city: "Seoul", zone: "Asia/Seoul" },
-        { city: "Sydney", zone: "Australia/Sydney" },
-        { city: "Auckland", zone: "Pacific/Auckland" }
+        { city: "Berlin", zone: "Europe/Berlin", label: tr("Berlin") },
+        { city: "London", zone: "Europe/London", label: tr("London") },
+        { city: "Paris", zone: "Europe/Paris", label: tr("Paris") },
+        { city: "Madrid", zone: "Europe/Madrid", label: tr("Madrid") },
+        { city: "Rome", zone: "Europe/Rome", label: tr("Rome") },
+        { city: "Moscow", zone: "Europe/Moscow", label: tr("Moscow") },
+        { city: "Istanbul", zone: "Europe/Istanbul", label: tr("Istanbul") },
+        { city: "New York", zone: "America/New_York", label: tr("New York") },
+        { city: "Chicago", zone: "America/Chicago", label: tr("Chicago") },
+        { city: "Denver", zone: "America/Denver", label: tr("Denver") },
+        { city: "Los Angeles", zone: "America/Los_Angeles", label: tr("Los Angeles") },
+        { city: "Toronto", zone: "America/Toronto", label: tr("Toronto") },
+        { city: "Mexico City", zone: "America/Mexico_City", label: tr("Mexico City") },
+        { city: "São Paulo", zone: "America/Sao_Paulo", label: tr("São Paulo") },
+        { city: "Buenos Aires", zone: "America/Argentina/Buenos_Aires", label: tr("Buenos Aires") },
+        { city: "Honolulu", zone: "Pacific/Honolulu", label: tr("Honolulu") },
+        { city: "Cairo", zone: "Africa/Cairo", label: tr("Cairo") },
+        { city: "Lagos", zone: "Africa/Lagos", label: tr("Lagos") },
+        { city: "Johannesburg", zone: "Africa/Johannesburg", label: tr("Johannesburg") },
+        { city: "Dubai", zone: "Asia/Dubai", label: tr("Dubai") },
+        { city: "Karachi", zone: "Asia/Karachi", label: tr("Karachi") },
+        { city: "Mumbai", zone: "Asia/Kolkata", label: tr("Mumbai") },
+        { city: "Dhaka", zone: "Asia/Dhaka", label: tr("Dhaka") },
+        { city: "Bangkok", zone: "Asia/Bangkok", label: tr("Bangkok") },
+        { city: "Jakarta", zone: "Asia/Jakarta", label: tr("Jakarta") },
+        { city: "Singapore", zone: "Asia/Singapore", label: tr("Singapore") },
+        { city: "Hong Kong", zone: "Asia/Hong_Kong", label: tr("Hong Kong") },
+        { city: "Beijing", zone: "Asia/Shanghai", label: tr("Beijing") },
+        { city: "Tokyo", zone: "Asia/Tokyo", label: tr("Tokyo") },
+        { city: "Seoul", zone: "Asia/Seoul", label: tr("Seoul") },
+        { city: "Sydney", zone: "Australia/Sydney", label: tr("Sydney") },
+        { city: "Auckland", zone: "Pacific/Auckland", label: tr("Auckland") }
     ];
+}
+
+// Label for a saved clock name: catalog cities follow the interface language,
+// a name the user typed is shown exactly as entered.
+function cityLabel(name) {
+    if (!name) {
+        return "";
+    }
+    var cities = worldCities();
+    for (var i = 0; i < cities.length; ++i) {
+        if (cities[i].city === name) {
+            return cities[i].label;
+        }
+    }
+    return name;
+}
+
+// Reverse lookup, so typing a translated city name in the rename field still
+// saves the canonical name.
+function canonicalCity(text) {
+    var name = String(text || "").trim();
+    var cities = worldCities();
+    for (var i = 0; i < cities.length; ++i) {
+        if (cities[i].city === name || cities[i].label === name) {
+            return cities[i].city;
+        }
+    }
+    return name;
 }
 
 function localePattern() {
