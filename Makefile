@@ -1,6 +1,6 @@
 NAME    := ktakt
 VERSION := $(shell sed -n 's/.*"Version": "\([^"]*\)".*/\1/p' metadata.json)
-PLUGIN  := io.github.jbot.ktakt
+PLUGIN  := io.github.kimodelle.ktakt
 PACKAGE := dist/$(NAME)-$(VERSION).plasmoid
 
 # Written while a panel/tray move waits for the next Plasma start.

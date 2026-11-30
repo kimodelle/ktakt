@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 jBot
+# SPDX-FileCopyrightText: 2026 kimodelle
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Rebuild translate/ktakt.pot from the QML and JavaScript sources, merge it

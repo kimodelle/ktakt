@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 jBot
+# SPDX-FileCopyrightText: 2026 kimodelle
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Place KTakt on the panel or in the system tray.
@@ -18,7 +18,7 @@
 # one instance: settings from the others are merged into the kept one and the
 # rest are dropped, so the target containment holds exactly one KTakt.
 
-plugin=io.github.jbot.ktakt
+plugin=io.github.kimodelle.ktakt
 runtime="${XDG_RUNTIME_DIR:-/tmp}"
 state="${XDG_STATE_HOME:-$HOME/.local/state}/ktakt"
 marker="$state/placement"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 jBot
+# SPDX-FileCopyrightText: 2026 kimodelle
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Checks every catalog against the source template: no untranslated or fuzzy

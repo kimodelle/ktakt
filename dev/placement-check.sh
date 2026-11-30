@@ -1,5 +1,5 @@
 #!/bin/bash
-# SPDX-FileCopyrightText: 2026 jBot
+# SPDX-FileCopyrightText: 2026 kimodelle
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Sandbox checks for contents/bin/ktakt-placement. Every case gets its own
@@ -41,8 +41,8 @@ marker_gone() { [ ! -f "$tmp/state/ktakt/placement" ]; }
 hook_present() { [ -x "$tmp/plasma-workspace/env/ktakt-placement.sh" ]; }
 backups() { ls "$tmp"/plasma-org.kde.plasma.desktop-appletsrc.bak-ktakt-* 2>/dev/null | wc -l; }
 
-count_roots() { grep -c "^plugin=io.github.jbot.ktakt$" "$cfg"; }
-ktakt_id() { grep -B2 "^plugin=io.github.jbot.ktakt$" "$cfg" | sed -n 's/.*\[\([0-9]*\)\]$/\1/p' | head -1; }
+count_roots() { grep -c "^plugin=io.github.kimodelle.ktakt$" "$cfg"; }
+ktakt_id() { grep -B2 "^plugin=io.github.kimodelle.ktakt$" "$cfg" | sed -n 's/.*\[\([0-9]*\)\]$/\1/p' | head -1; }
 # Split a tray item list into one entry per line, key stripped.
 extra_items() { sed -n 's/^extraItems=//p' "$cfg" | tr "," "\n"; }
 hidden_items() { sed -n 's/^hiddenItems=//p' "$cfg" | tr "," "\n"; }
@@ -65,13 +65,13 @@ location=0
 plugin=org.kde.plasma.systemtray
 
 [Containments][2][Applets][7][General]
-extraItems=org.kde.plasma.clipboard,org.kde.plasma.volume,io.github.jbot.ktakt
+extraItems=org.kde.plasma.clipboard,org.kde.plasma.volume,io.github.kimodelle.ktakt
 hiddenItems=org.kde.plasma.bluetooth
-knownItems=org.kde.plasma.clipboard,org.kde.plasma.volume,io.github.jbot.ktakt
+knownItems=org.kde.plasma.clipboard,org.kde.plasma.volume,io.github.kimodelle.ktakt
 
 [Containments][2][Applets][7][Applets][115]
 immutability=1
-plugin=io.github.jbot.ktakt
+plugin=io.github.kimodelle.ktakt
 
 [Containments][2][Applets][7][Applets][115][Configuration][General]
 trayIcon=true
@@ -82,7 +82,7 @@ append_section() {
     local parent="$1" id="$2"
     shift 2
     {
-        printf '\n[%s][%s]\nimmutability=1\nplugin=io.github.jbot.ktakt\n\n' "$parent" "$id"
+        printf '\n[%s][%s]\nimmutability=1\nplugin=io.github.kimodelle.ktakt\n\n' "$parent" "$id"
         if [ "$#" -gt 0 ]; then
             printf '[%s][%s][Configuration][General]\n' "$parent" "$id"
             printf '%s\n' "$@"
@@ -100,7 +100,7 @@ id=$(ktakt_id)
 check "applet moved to the panel" 'grep -q "^\[Containments\]\[2\]\[Applets\]\[$id\]$" "$cfg"'
 check "one instance after the move" '[ "$(count_roots)" -eq 1 ]'
 check "trayIcon false on the panel" 'grep -q "^trayIcon=false$" "$cfg"'
-check "plugin removed from extraItems" '! extra_items | grep -qx io.github.jbot.ktakt'
+check "plugin removed from extraItems" '! extra_items | grep -qx io.github.kimodelle.ktakt'
 check "marker cleared" 'marker_gone'
 check "hook stays installed" 'hook_present'
 
@@ -111,7 +111,7 @@ run apply >/dev/null
 check "applet back in the tray" 'grep -q "^\[Containments\]\[2\]\[Applets\]\[7\]\[Applets\]\[$id\]$" "$cfg"'
 check "settings travelled" 'grep -q "^snoozeMinutes=17$" "$cfg"'
 check "trayIcon true in the tray" 'grep -q "^trayIcon=true$" "$cfg"'
-check "extraItems lists KTakt once" '[ "$(extra_items | grep -cx io.github.jbot.ktakt)" -eq 1 ]'
+check "extraItems lists KTakt once" '[ "$(extra_items | grep -cx io.github.kimodelle.ktakt)" -eq 1 ]'
 
 # ------------------------------------------------- duplicates are collapsed
 fixture_tray
@@ -120,15 +120,15 @@ python3 - "$cfg" <<'PY'
 import re, sys
 path = sys.argv[1]
 text = open(path, encoding="utf-8").read()
-text = re.sub(r"(?m)^extraItems=(.*)$", lambda m: "extraItems=" + m.group(1) + ",io.github.jbot.ktakt", text, count=1)
-text = re.sub(r"(?m)^hiddenItems=(.*)$", lambda m: "hiddenItems=" + m.group(1) + ",io.github.jbot.ktakt", text, count=1)
+text = re.sub(r"(?m)^extraItems=(.*)$", lambda m: "extraItems=" + m.group(1) + ",io.github.kimodelle.ktakt", text, count=1)
+text = re.sub(r"(?m)^hiddenItems=(.*)$", lambda m: "hiddenItems=" + m.group(1) + ",io.github.kimodelle.ktakt", text, count=1)
 open(path, "w", encoding="utf-8").write(text)
 PY
 run defer panel >/dev/null
 run apply >/dev/null
 check "duplicate sections collapsed" '[ "$(count_roots)" -eq 1 ]'
 check "duplicate settings merged" 'grep -qF "alarmsJson=[{\"h\":7}]" "$cfg"'
-check "hiddenItems cleared" '! hidden_items | grep -qx io.github.jbot.ktakt'
+check "hiddenItems cleared" '! hidden_items | grep -qx io.github.kimodelle.ktakt'
 
 # ------------------------------------------------- asking for the same place
 fixture_tray
@@ -207,7 +207,7 @@ plugin=org.kde.plasma.folder
 
 [Containments][1][Applets][5]
 immutability=1
-plugin=io.github.jbot.ktakt
+plugin=io.github.kimodelle.ktakt
 
 [Containments][1][Applets][5][Configuration][General]
 snoozeMinutes=17
@@ -262,7 +262,7 @@ plugin=org.kde.panel
 
 [Containments][40][Applets][50]
 immutability=1
-plugin=io.github.jbot.ktakt
+plugin=io.github.kimodelle.ktakt
 
 [Containments][40][Applets][50][Configuration][General]
 snoozeMinutes=17
@@ -272,22 +272,22 @@ run apply >/dev/null
 check "second panel: applet moved into the tray" 'grep -q "^\[Containments\]\[2\]\[Applets\]\[7\]\[Applets\]\[50\]$" "$cfg"'
 check "second panel: old panel is empty" '! grep -q "^\[Containments\]\[40\]\[Applets\]\[50\]$" "$cfg"'
 check "second panel: settings survived" 'grep -q "^snoozeMinutes=17$" "$cfg"'
-check "second panel: extraItems lists it once" '[ "$(extra_items | grep -cx io.github.jbot.ktakt)" -eq 1 ]'
+check "second panel: extraItems lists it once" '[ "$(extra_items | grep -cx io.github.kimodelle.ktakt)" -eq 1 ]'
 run defer panel >/dev/null
 run apply >/dev/null
 check "second panel: return lands on the tray's panel" 'grep -q "^\[Containments\]\[2\]\[Applets\]\[50\]$" "$cfg"'
 check "second panel: tray section gone" '! grep -q "Applets\]\[7\]\[Applets\]\[50\]" "$cfg"'
-check "second panel: extraItems cleared" '! extra_items | grep -qx io.github.jbot.ktakt'
+check "second panel: extraItems cleared" '! extra_items | grep -qx io.github.kimodelle.ktakt'
 
 # ------------------------------------------------- tray holds no KTakt yet
 fixture_tray
 run defer panel >/dev/null
 run apply >/dev/null
-check "tray-without-ktakt: precondition" '! grep -B2 "^plugin=io.github.jbot.ktakt$" "$cfg" | grep -q "Applets\]\[7\]\[Applets\]"'
+check "tray-without-ktakt: precondition" '! grep -B2 "^plugin=io.github.kimodelle.ktakt$" "$cfg" | grep -q "Applets\]\[7\]\[Applets\]"'
 run defer tray >/dev/null
 run apply >/dev/null
-check "tray-without-ktakt: applet moved into the tray" 'grep -B2 "^plugin=io.github.jbot.ktakt$" "$cfg" | grep -q "Applets\]\[7\]\[Applets\]"'
-check "tray-without-ktakt: extraItems added" '[ "$(extra_items | grep -cx io.github.jbot.ktakt)" -eq 1 ]'
+check "tray-without-ktakt: applet moved into the tray" 'grep -B2 "^plugin=io.github.kimodelle.ktakt$" "$cfg" | grep -q "Applets\]\[7\]\[Applets\]"'
+check "tray-without-ktakt: extraItems added" '[ "$(extra_items | grep -cx io.github.kimodelle.ktakt)" -eq 1 ]'
 
 # The same, but the tray applet has no General group yet.
 setup
@@ -307,7 +307,7 @@ plugin=org.kde.plasma.systemtray
 
 [Containments][2][Applets][115]
 immutability=1
-plugin=io.github.jbot.ktakt
+plugin=io.github.kimodelle.ktakt
 
 [Containments][2][Applets][115][Configuration][General]
 trayIcon=false
@@ -315,8 +315,8 @@ EOF
 check "tray-without-general: precondition" '! grep -q "^\[Containments\]\[2\]\[Applets\]\[7\]\[General\]$" "$cfg"'
 run defer tray >/dev/null
 run apply >/dev/null
-check "tray-without-general: applet moved into the tray" 'grep -B2 "^plugin=io.github.jbot.ktakt$" "$cfg" | grep -q "Applets\]\[7\]\[Applets\]"'
-check "tray-without-general: General group created with extraItems" '[ "$(extra_items | grep -cx io.github.jbot.ktakt)" -eq 1 ]'
+check "tray-without-general: applet moved into the tray" 'grep -B2 "^plugin=io.github.kimodelle.ktakt$" "$cfg" | grep -q "Applets\]\[7\]\[Applets\]"'
+check "tray-without-general: General group created with extraItems" '[ "$(extra_items | grep -cx io.github.kimodelle.ktakt)" -eq 1 ]'
 
 # A stale extraItems entry while KTakt sits on the panel is cleared.
 fixture_tray
@@ -326,13 +326,13 @@ python3 - "$cfg" <<'PY'
 import re, sys
 path = sys.argv[1]
 text = open(path, encoding="utf-8").read()
-text = re.sub(r"(?m)^extraItems=(.*)$", lambda m: "extraItems=" + m.group(1) + ",io.github.jbot.ktakt", text, count=1)
+text = re.sub(r"(?m)^extraItems=(.*)$", lambda m: "extraItems=" + m.group(1) + ",io.github.kimodelle.ktakt", text, count=1)
 open(path, "w", encoding="utf-8").write(text)
 PY
-check "stale extraItems: precondition" 'extra_items | grep -qx io.github.jbot.ktakt'
+check "stale extraItems: precondition" 'extra_items | grep -qx io.github.kimodelle.ktakt'
 run defer panel >/dev/null
 run apply >/dev/null
-check "stale extraItems: cleared" '! extra_items | grep -qx io.github.jbot.ktakt'
+check "stale extraItems: cleared" '! extra_items | grep -qx io.github.kimodelle.ktakt'
 
 printf '\nRESULT pass=%d fail=%d\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

@@ -1,5 +1,5 @@
 # German translation of KTakt.
-# SPDX-FileCopyrightText: 2026 jBot
+# SPDX-FileCopyrightText: 2026 kimodelle
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 msgid ""
@@ -8,7 +8,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://github.com/kimodelle/ktakt/issues\n"
 "POT-Creation-Date: 2026-11-30 05:38-0600\n"
 "PO-Revision-Date: 2026-11-30 13:00+0000\n"
-"Last-Translator: jBot <jbot@users.noreply.github.com>\n"
+"Last-Translator: kimodelle <277880656+kimodelle@users.noreply.github.com>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"

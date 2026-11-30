@@ -42,7 +42,7 @@ removed.
 
 ## Install
 
-Download **[ktakt-1.2.11.plasmoid](https://github.com/kimodelle/ktakt/releases/download/v1.2.11/ktakt-1.2.11.plasmoid)**
+Download **[ktakt-1.2.12.plasmoid](https://github.com/kimodelle/ktakt/releases/download/v1.2.12/ktakt-1.2.12.plasmoid)**
 from the [latest release](https://github.com/kimodelle/ktakt/releases/latest), then
 use **Add Widgets → Get New Widgets → Install Widget From Local File** and add
 **KTakt** to a panel or the desktop.
@@ -70,7 +70,7 @@ marker a deferred panel/tray move would leave behind. Removing the package by
 hand instead:
 
 ```sh
-kpackagetool6 --type Plasma/Applet --remove io.github.jbot.ktakt
+kpackagetool6 --type Plasma/Applet --remove io.github.kimodelle.ktakt
 rm -f ~/.config/plasma-workspace/env/ktakt-placement.sh
 rm -rf ~/.local/state/ktakt
 ```
@@ -116,7 +116,7 @@ bash dev/placement-check.sh
 
 KTakt ships a German translation (`translate/de.po`). The compiled catalogs are
 bundled in the widget at
-`contents/locale/<lang>/LC_MESSAGES/plasma_applet_io.github.jbot.ktakt.mo`, which
+`contents/locale/<lang>/LC_MESSAGES/plasma_applet_io.github.kimodelle.ktakt.mo`, which
 is where Plasma looks for an applet's own translations, so they work from a
 checkout install and from a `.plasmoid` file alike.
 
@@ -159,7 +159,7 @@ make i18n
 
 ## Credits
 
-Created and maintained by jBot.
+Created and maintained by kimodelle.
 
 ## License
 
