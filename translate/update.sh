@@ -38,10 +38,27 @@ xgettext --from-code=UTF-8 --language=JavaScript \
 # same sources then produce byte-identical output.
 sed -i '/^"POT-Creation-Date: /d' "$pot"
 
+merged=0
+for po in "$dir"/*.po; do
+    [ -f "$po" ] || continue
+    msgmerge --quiet --update --backup=none "$po" "$pot"
+    merged=1
+done
+
+# A merge leaves a new English string untranslated and a changed one fuzzy. Ship
+# either and the catalog silently lacks the message, so stop before compiling.
+# dev/translation-check.py is the same check make check runs.
+if [ "$merged" = 1 ]; then
+    if ! report=$(python3 dev/translation-check.py 2>&1); then
+        printf '%s\n' "$report" >&2
+        echo "translate/update.sh: catalogs are incomplete, no .mo was written" >&2
+        exit 1
+    fi
+fi
+
 for po in "$dir"/*.po; do
     [ -f "$po" ] || continue
     language=$(basename "$po" .po)
-    msgmerge --quiet --update --backup=none "$po" "$pot"
     mkdir -p "contents/locale/$language/LC_MESSAGES"
     msgfmt --check -o "contents/locale/$language/LC_MESSAGES/$domain.mo" "$po"
     echo "built contents/locale/$language/LC_MESSAGES/$domain.mo"

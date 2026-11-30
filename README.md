@@ -38,6 +38,7 @@ removed.
 
 - KDE Plasma 6.0 or newer (Qt 6, KF6)
 - `kpackagetool6`, shipped with Plasma
+- `python3` and GNU gettext, for the translation check and `make i18n`
 
 ## Install
 
@@ -132,7 +133,11 @@ make i18n
 ```
 
 That extracts the messages into `translate/ktakt.pot`, merges them into each
-`translate/*.po`, and compiles the `.mo` files into `contents/locale/`.
+`translate/*.po`, and compiles the `.mo` files into `contents/locale/`. The
+build stops before compiling anything if a catalog has an untranslated or fuzzy
+message, so a new English string cannot reach a release with a translation that
+silently lacks it — a newly added language has to be complete before this
+succeeds.
 
 `make check` runs `dev/translation-check.py`, which fails when a message is
 untranslated or fuzzy, when a placeholder (`%1`, `%2`, …) is lost or invented,
