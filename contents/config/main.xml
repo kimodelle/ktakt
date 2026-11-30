@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name=""/>
+    <group name="General">
+        <entry name="alarmsJson" type="String">
+            <default></default>
+        </entry>
+        <entry name="timerSoundJson" type="String">
+            <default></default>
+        </entry>
+        <entry name="timerStateJson" type="String">
+            <default></default>
+        </entry>
+        <entry name="timersJson" type="String">
+            <default></default>
+        </entry>
+        <entry name="timerMode" type="String">
+            <default>multiple</default>
+        </entry>
+        <entry name="recentSoundsJson" type="String">
+            <default></default>
+        </entry>
+        <entry name="worldClocksJson" type="String">
+            <default></default>
+        </entry>
+        <entry name="homeCity" type="String">
+            <default>Berlin</default>
+        </entry>
+        <entry name="homeZone" type="String">
+            <default>Europe/Berlin</default>
+        </entry>
+        <entry name="homeVisible" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="frontCity" type="String">
+            <default></default>
+        </entry>
+        <entry name="frontZone" type="String">
+            <default></default>
+        </entry>
+        <entry name="stopwatchJson" type="String">
+            <default></default>
+        </entry>
+        <entry name="snoozeMinutes" type="Int">
+            <default>10</default>
+        </entry>
+        <entry name="ringVolume" type="Int">
+            <default>100</default>
+        </entry>
+        <entry name="timeFormat" type="String">
+            <default>system</default>
+        </entry>
+        <entry name="showDigitalClock" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="showAnalogueClock" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="trayIcon" type="Bool">
+            <default>true</default>
+        </entry>
+    </group>
+</kcfg>

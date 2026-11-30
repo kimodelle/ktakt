@@ -1,0 +1,163 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 jBot
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Move KTakt between the panel and the system tray.
+#
+# Plasma has no runtime API to reparent an applet: the system tray keeps its
+# applets in a nested containment that the scripting interface cannot reach, and
+# an applet cannot move itself. The only way to relocate it is to rewrite the
+# layout config, moving the applet's whole config section so its settings,
+# alarms and timers travel with it, then restart plasmashell.
+
+mode="$1"
+case "$mode" in
+    panel | tray) ;;
+    *)
+        echo "usage: $0 panel|tray" >&2
+        exit 2
+        ;;
+esac
+
+runtime="${XDG_RUNTIME_DIR:-/tmp}"
+exec 9>"$runtime/ktakt-placement.lock" || exit 1
+if command -v flock >/dev/null 2>&1; then
+    flock -n 9 || exit 0
+fi
+
+cfg="${XDG_CONFIG_HOME:-$HOME/.config}/plasma-org.kde.plasma.desktop-appletsrc"
+
+if ! qdbus6 org.kde.plasmashell /MainApplication quit >/dev/null 2>&1; then
+    echo "cannot talk to plasmashell" >&2
+    exit 1
+fi
+
+i=0
+while pgrep -x plasmashell >/dev/null 2>&1 && [ "$i" -lt 80 ]; do
+    sleep 0.25
+    i=$((i + 1))
+done
+if pgrep -x plasmashell >/dev/null 2>&1; then
+    echo "plasmashell did not exit" >&2
+    exit 1
+fi
+
+cp "$cfg" "$cfg.bak-ktakt-$(date +%s)" 2>/dev/null
+
+python3 - "$mode" "$cfg" <<'PY'
+import re
+import sys
+
+mode, cfg = sys.argv[1], sys.argv[2]
+plugin = "io.github.jbot.ktakt"
+text = open(cfg, encoding="utf-8").read()
+blocks = [b for b in re.split(r"(?m)^(?=\[)", text) if b.strip()]
+
+# Section names are kept without the surrounding brackets: "[A][B][C]" becomes
+# "A][B][C". A header line ends in "]" but the inner name does not.
+entries = []
+for block in blocks:
+    match = re.match(r"^(\[[^\]]*\](?:\[[^\]]*\])*)\n", block)
+    entries.append([match.group(1)[1:-1] if match else None, block])
+
+
+def set_key(block, key, value):
+    if re.search(r"(?m)^" + key + r"=", block):
+        return re.sub(r"(?m)^" + key + r"=.*$", key + "=" + value, block)
+    cut = block.find("\n") + 1
+    return block[:cut] + key + "=" + value + "\n" + block[cut:]
+
+
+panel = None
+for inner, block in entries:
+    match = re.fullmatch(r"Containments\]\[(\d+)", inner or "")
+    if match and "plugin=org.kde.panel" in block:
+        panel = match.group(1)
+        break
+
+systray = None
+if panel:
+    for inner, block in entries:
+        match = re.fullmatch(r"Containments\]\[" + panel + r"\]\[Applets\]\[(\d+)", inner or "")
+        if match and "plugin=org.kde.plasma.systemtray" in block:
+            systray = match.group(1)
+            break
+
+if not panel or not systray:
+    print("ktakt-placement: panel or system tray containment not found", file=sys.stderr)
+    sys.exit(1)
+
+outer = "Containments][%s][Applets]" % panel
+tray = outer + "[%s][Applets]" % systray
+
+
+def ktakt_ids(prefix):
+    found = set()
+    for inner, block in entries:
+        match = re.fullmatch(re.escape(prefix) + r"\[(\d+)\]?", inner or "")
+        if match and plugin in block:
+            found.add(match.group(1))
+    return found
+
+
+if mode == "panel":
+    source_prefix, target_prefix, want = tray, outer, "false"
+else:
+    source_prefix, target_prefix, want = outer, tray, "true"
+
+source_ids = ktakt_ids(source_prefix)
+if not source_ids:
+    print("ktakt-placement: KTakt is already in place")
+    sys.exit(0)
+
+moved = set()
+for entry in entries:
+    inner = entry[0]
+    if not inner:
+        continue
+    for applet_id in source_ids:
+        # Section names omit the closing bracket, so the root name is the
+        # prefix plus "[id" and sub-sections continue with "][".
+        root = source_prefix + "[" + applet_id
+        if inner == root or inner.startswith(root + "]["):
+            new_inner = target_prefix + inner[len(source_prefix):]
+            entry[0] = new_inner
+            # Replace the header line itself, not just the tracked name.
+            body = entry[1].split("\n", 1)
+            entry[1] = "[" + new_inner + "]\n" + (body[1] if len(body) > 1 else "")
+            moved.add(applet_id)
+            break
+
+for applet_id in moved:
+    general = target_prefix + "[" + applet_id + "][Configuration][General"
+    for entry in entries:
+        if entry[0] == general:
+            entry[1] = set_key(entry[1], "trayIcon", want)
+            break
+    else:
+        entries.append([general, "[" + general + "]\ntrayIcon=" + want + "\n\n"])
+
+tray_general = outer + "[%s][General" % systray
+for entry in entries:
+    if entry[0] != tray_general:
+        continue
+    match = re.search(r"(?m)^extraItems=(.*)$", entry[1])
+    items = [x for x in (match.group(1).split(",") if match else []) if x]
+    items = [x for x in items if x != plugin]
+    if mode == "tray":
+        items.append(plugin)
+    entry[1] = set_key(entry[1], "extraItems", ",".join(items))
+    break
+else:
+    entries.append([tray_general, "[" + tray_general + "]\nextraItems=" + (plugin if mode == "tray" else "") + "\n\n"])
+
+open(cfg, "w", encoding="utf-8").write("".join(block for _, block in entries if block))
+print("ktakt-placement: moved %s to %s" % (",".join(sorted(moved)), mode))
+PY
+status=$?
+
+# Do not hand the lock descriptor to the shell we start, or it keeps the lock
+# for its whole lifetime and every later run exits immediately.
+exec 9>&-
+setsid -f plasmashell >/tmp/ktakt-plasmashell.log 2>&1 </dev/null
+exit $status

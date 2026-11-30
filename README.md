@@ -1,0 +1,91 @@
+# KTakt — Plasma 6 widget
+
+An Android-Clock-style applet for KDE Plasma 6: alarms, world clocks, timers
+and stopwatches in one popup, plus a full clock face for the desktop.
+
+## Features
+
+- **Alarms** — named alarms with weekday repeats, snooze, and a sound of your
+  choice: any installed system notification sound, or an mp3/mp4 file played a
+  set number of times or until you stop it.
+- **Clocks** — a home clock (Berlin by default) and as many world clocks as you
+  like, with rename, remove and reorder. The desktop face can show a different
+  city than the Clock tab.
+- **Timers** — several labeled timers at once, or a single-timer mode. Each
+  timer keeps its own label and finish sound.
+- **Stopwatch** — up to three labeled stopwatches.
+- **Face** — digital or analogue, in 12-hour, 24-hour or system format.
+- **Panel, desktop and system tray** — a compact panel clock whose tooltip
+  shows the time, the next alarm and running timers; a desktop widget with a
+  FUNCTIONS menu;   and a system tray icon (toggle it under General settings) that opens the full
+  app with no desktop clock face. Switching the toggle moves the widget between
+  the panel and the tray, which Plasma does by reloading the shell. Right-click menus open Alarms, Timer, Stopwatch and
+  the clock face.
+
+Alarms, timers, stopwatches and world clocks are stored in the applet's Plasma
+configuration, so they survive restarts and go away only when the widget is
+removed.
+
+## Requirements
+
+- KDE Plasma 6.0 or newer (Qt 6, KF6)
+- `kpackagetool6`, shipped with Plasma
+
+## Install
+
+From a source checkout:
+
+```sh
+kpackagetool6 --type Plasma/Applet --install .
+```
+
+Or install a release `.plasmoid` file through **Add Widgets → Get New Widgets →
+Install Widget From Local File**, then add **KTakt** to a panel or the desktop.
+
+Update an existing install after pulling changes:
+
+```sh
+kpackagetool6 --type Plasma/Applet --upgrade .
+```
+
+Remove it:
+
+```sh
+kpackagetool6 --type Plasma/Applet --remove io.github.jbot.ktakt
+```
+
+## Configuration
+
+Right-click the widget → **Configure KTakt…**:
+
+- **Time format**: system default, 12-hour or 24-hour.
+- **Front clock**: which city the desktop face shows.
+- **Clock face**: digital or analogue.
+- **Alarms / Timer**: snooze length, ring volume and the default timer sound.
+
+The clock icon can also live in the notification area; Plasma lists it under
+**System Tray Settings → Entries**.
+
+## Development
+
+The QML can be linted and tried without installing:
+
+```sh
+make lint
+
+# Render the app pages to /tmp/plasma-clock-*.png
+QT_QPA_PLATFORM=offscreen qml dev/preview.qml
+
+# Behaviour checks (prints RESULT failures=0 when everything passes)
+QT_QPA_PLATFORM=offscreen qml dev/behavior.qml
+```
+
+`make package` builds `ktakt-<version>.plasmoid` for a release.
+
+## Credits
+
+Created and maintained by jBot.
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).

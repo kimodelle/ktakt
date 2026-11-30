@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "jBot"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "Clocks, alarms, timer and stopwatch in the style of the Android Clock app. Alarm sounds can be any system notification sound (repeated at a chosen interval until Snooze or Stop) or an mp3/mp4 file played a set number of times or indefinitely.",
+        "EnabledByDefault": true,
+        "Icon": "clock",
+        "Id": "io.github.jbot.ktakt",
+        "License": "GPL-3.0-or-later",
+        "Name": "KTakt",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "SystemServices"
+}

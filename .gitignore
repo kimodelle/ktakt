@@ -1,0 +1,16 @@
+# Built widget packages
+*.plasmoid
+
+# QML caches
+*.qmlc
+*.jsc
+
+# Local build output
+build/
+dist/
+.tmp/
+
+# Editor and OS leftovers
+*.swp
+*~
+.DS_Store
