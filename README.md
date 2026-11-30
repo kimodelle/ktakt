@@ -3,6 +3,12 @@
 An Android-Clock-style applet for KDE Plasma 6: alarms, world clocks, timers
 and stopwatches in one popup, plus a full clock face for the desktop.
 
+## Screenshots
+
+| Clock face | Alarm | Clocks | Timer | Stopwatch |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="screenshots/clock.png" width="180" alt="Analogue clock face with a Functions button"> | <img src="screenshots/alarm-editor.png" width="180" alt="Alarm editor with time wheels, weekday repeats, name and sound"> | <img src="screenshots/clock-cities.png" width="180" alt="Home clock with a list of world clocks"> | <img src="screenshots/timer.png" width="180" alt="Timer with keypad, duration ring and sound picker"> | <img src="screenshots/stopwatch.png" width="180" alt="Three stopwatches with start, reset and lap controls"> |
+
 ## Features
 
 - **Alarms** — named alarms with weekday repeats, snooze, and a sound of your
