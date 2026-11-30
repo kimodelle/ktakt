@@ -184,26 +184,54 @@ Item {
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: Kirigami.Units.gridUnit
+        // No top margin of its own: the header band below supplies the same
+        // inset as the Clock/Clock/Timer headers, so the title sits at the same
+        // height on every screen instead of a gridUnit lower.
+        anchors.topMargin: 0
         spacing: Kirigami.Units.smallSpacing
 
-        RowLayout {
+        // Same band as the Clock/Clock/Timer header in ClockApp: the title and
+        // both buttons hang off verticalCenter of an item sized from the title,
+        // so the header sits at the same height on every screen. A RowLayout
+        // instead put the label a few pixels below the icon buttons, because a
+        // label's line box and an icon button share no baseline.
+        Item {
             Layout.fillWidth: true
+            Layout.preferredHeight: headerColumn.implicitHeight + Kirigami.Units.gridUnit * 0.9 * 1.4
 
             QQC2.ToolButton {
+                id: backButton
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
                 icon.name: "arrow-left"
                 display: QQC2.AbstractButton.IconOnly
                 onClicked: editor.close()
             }
 
-            QQC2.Label {
-                Layout.fillWidth: true
-                text: "Alarm"
-                color: Kirigami.Theme.textColor
-                font.pixelSize: Kirigami.Theme.defaultFont.pixelSize * 1.3
-                font.weight: Font.Medium
+            ColumnLayout {
+                id: headerColumn
+                anchors.left: backButton.right
+                anchors.right: deleteButton.left
+                anchors.leftMargin: Kirigami.Units.smallSpacing
+                anchors.rightMargin: Kirigami.Units.smallSpacing
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 1
+
+                QQC2.Label {
+                    id: titleLabel
+                    Layout.fillWidth: true
+                    text: "Alarm"
+                    color: Kirigami.Theme.textColor
+                    font.pixelSize: Math.round(Kirigami.Theme.defaultFont.pixelSize * 1.45)
+                    font.weight: Font.Medium
+                    elide: Text.ElideRight
+                }
             }
 
             QQC2.ToolButton {
+                id: deleteButton
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
                 icon.name: "delete"
                 display: QQC2.AbstractButton.IconOnly
                 onClicked: {
