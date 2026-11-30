@@ -95,6 +95,9 @@ QT_QPA_PLATFORM=offscreen qml dev/preview.qml
 
 # Behaviour checks (prints RESULT failures=0 when everything passes)
 QT_QPA_PLATFORM=offscreen qml dev/behavior.qml
+
+# Placement helper checks on throwaway layouts (prints RESULT pass=<n> fail=0)
+bash dev/placement-check.sh
 ```
 
 `make package` builds `dist/ktakt-<version>.plasmoid` for a release.

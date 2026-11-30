@@ -324,6 +324,11 @@ if tray_parts:
         block = set_item_list(block, "knownItems", True, dedupe_only=True)
         entry[1] = block
         break
+    else:
+        # A tray applet without a General group has no item list yet; without
+        # this the moved widget would sit in a section the tray never reads.
+        if parent == tray:
+            entries.append([tray_general, "[" + tray_general + "]\nextraItems=" + plugin + "\n\n"])
 
 open(cfg, "w", encoding="utf-8").write("".join(block for _, block in entries if block))
 print("ktakt-placement: %d KTakt instance, %d duplicate(s) removed" % (1, dropped))
