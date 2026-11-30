@@ -19,9 +19,10 @@ and stopwatches in one popup, plus a full clock face for the desktop.
   shows the time, the next alarm and running timers; a desktop widget with a
   FUNCTIONS menu; and a system tray icon (toggle it under General settings)
   that opens the full app without the desktop clock face. Switching the toggle
-  moves the widget between the panel and the tray, which Plasma does by
-  reloading the shell. Right-click menus open Alarms, Timer, Stopwatch and the
-  clock face.
+  moves the widget between the panel and the tray; the move is applied the next
+  time Plasma starts, so the running shell is never restarted and an open
+  settings window stays put. Right-click menus open Alarms, Timer, Stopwatch
+  and the clock face.
 
 Alarms, timers, stopwatches and world clocks are stored in the applet's Plasma
 configuration, so they survive restarts and go away only when the widget is
@@ -62,8 +63,9 @@ Right-click the widget → **Configure KTakt…**:
 - **Time format**: system default, 12-hour or 24-hour.
 - **Front clock**: which city the desktop face shows.
 - **Clock face**: digital or analogue.
-- **Show KTakt in the system tray**: show or hide the tray icon, and move the
-  widget between the panel and the tray.
+- **Show KTakt in the system tray**: move the widget between the panel and the
+  tray. The move is applied the next time Plasma starts (log out and back in);
+  until then the widget stays where it is and keeps working.
 - **Alarms / Timer**: snooze length, ring volume and the default timer sound.
 
 The clock icon can also live in the notification area; Plasma lists it under
@@ -83,7 +85,7 @@ QT_QPA_PLATFORM=offscreen qml dev/preview.qml
 QT_QPA_PLATFORM=offscreen qml dev/behavior.qml
 ```
 
-`make package` builds `ktakt-<version>.plasmoid` for a release.
+`make package` builds `dist/ktakt-<version>.plasmoid` for a release.
 
 ## Credits
 

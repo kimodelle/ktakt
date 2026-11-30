@@ -193,7 +193,7 @@ KCM.SimpleKCM {
 
         PlasmaComponents3.Label {
             Layout.maximumWidth: Kirigami.Units.gridUnit * 24
-            text: i18n("Unchecking moves KTakt from the system tray onto the panel; checking moves it back. Its alarms, timers and settings travel with it. Plasma has to reload the shell to move a widget, so the screen may flicker briefly and this window will close.")
+            text: i18n("Unchecking puts KTakt on the panel and checking puts it in the system tray. Plasma cannot move a widget while it is running, so the move happens the next time Plasma starts: log out and back in to see it. Nothing restarts now, and until then KTakt stays where it is so this window and its popup keep working. Alarms, timers and settings travel with it.")
             opacity: 0.7
             font: Kirigami.Theme.smallFont
             wrapMode: Text.WordWrap

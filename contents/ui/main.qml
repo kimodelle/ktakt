@@ -24,13 +24,7 @@ PlasmoidItem {
     // falls back to the compact representation anyway.
     preferredRepresentation: Plasmoid.formFactor === PlasmaCore.Types.Planar ? fullRepresentation : null
 
-    // Only a copy that is actually in the system tray can hide itself this way;
-    // a panel widget must stay visible so its settings (and this switch) remain
-    // reachable. HiddenStatus never affects the click-to-open popup.
     readonly property bool inSystemTray: (Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentDrawsPlasmoidHeading) !== 0
-    Plasmoid.status: root.inSystemTray && Plasmoid.configuration.trayIcon === false
-        ? PlasmaCore.Types.HiddenStatus
-        : PlasmaCore.Types.ActiveStatus
     Plasmoid.backgroundHints: PlasmaCore.Types.DefaultBackground | PlasmaCore.Types.ConfigurableBackground
 
     readonly property bool planar: Plasmoid.formFactor === PlasmaCore.Types.Planar
@@ -153,16 +147,36 @@ PlasmoidItem {
         }
     }
 
-    // Plasma cannot reparent a running applet, so the placement switch hands the
-    // job to a helper that rewrites the layout and restarts the shell. The guard
-    // keeps configuration signals raised during startup from triggering it.
+    // Plasma cannot move a running applet: the system tray keeps its applets in
+    // a containment the scripting interface cannot reach, and the shell only
+    // reads the layout when it starts. So the switch records the request and a
+    // session-start hook applies it before the next Plasma start, without
+    // restarting the shell. The widget stays usable where it is until then.
+    readonly property string placement: root.inSystemTray ? "tray" : "panel"
     property bool placementReady: false
-    Component.onCompleted: Qt.callLater(function() { root.placementReady = true })
+
+    Component.onCompleted: {
+        var pending = Plasmoid.configuration.pendingPlacement;
+        if (pending !== "") {
+            // A move the last session never applied is retried.
+            root.runPlacement("defer " + pending);
+        } else if (Plasmoid.configuration.trayIcon !== root.inSystemTray) {
+            // The switch always shows where the widget really is.
+            Plasmoid.configuration.trayIcon = root.inSystemTray;
+        }
+        // Startup signals must not look like the user flipping the switch.
+        Qt.callLater(function() { root.placementReady = true });
+    }
 
     Plasma5Support.DataSource {
         id: placementSource
         engine: "executable"
         onNewData: (sourceName, data) => placementSource.disconnectSource(sourceName)
+    }
+
+    function runPlacement(args) {
+        var helper = String(Qt.resolvedUrl("../bin/ktakt-placement")).replace(/^file:\/\//, "");
+        placementSource.connectSource("setsid -f sh '" + helper + "' " + args);
     }
 
     // Settings from the Configure dialog are applied while the applet runs.
@@ -172,8 +186,14 @@ PlasmoidItem {
             if (!root.placementReady) {
                 return;
             }
-            var helper = String(Qt.resolvedUrl("../bin/ktakt-placement")).replace(/^file:\/\//, "");
-            placementSource.connectSource("setsid -f sh '" + helper + "' " + (Plasmoid.configuration.trayIcon ? "tray" : "panel"));
+            var target = Plasmoid.configuration.trayIcon ? "tray" : "panel";
+            if (target === root.placement) {
+                Plasmoid.configuration.pendingPlacement = "";
+                root.runPlacement("cancel");
+            } else {
+                Plasmoid.configuration.pendingPlacement = target;
+                root.runPlacement("defer " + target);
+            }
         }
         function onSnoozeMinutesChanged() { engine.refreshSettings(); }
         function onRingVolumeChanged() { engine.refreshSettings(); }
