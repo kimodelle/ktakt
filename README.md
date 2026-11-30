@@ -17,10 +17,11 @@ and stopwatches in one popup, plus a full clock face for the desktop.
 - **Face** — digital or analogue, in 12-hour, 24-hour or system format.
 - **Panel, desktop and system tray** — a compact panel clock whose tooltip
   shows the time, the next alarm and running timers; a desktop widget with a
-  FUNCTIONS menu;   and a system tray icon (toggle it under General settings) that opens the full
-  app with no desktop clock face. Switching the toggle moves the widget between
-  the panel and the tray, which Plasma does by reloading the shell. Right-click menus open Alarms, Timer, Stopwatch and
-  the clock face.
+  FUNCTIONS menu; and a system tray icon (toggle it under General settings)
+  that opens the full app without the desktop clock face. Switching the toggle
+  moves the widget between the panel and the tray, which Plasma does by
+  reloading the shell. Right-click menus open Alarms, Timer, Stopwatch and the
+  clock face.
 
 Alarms, timers, stopwatches and world clocks are stored in the applet's Plasma
 configuration, so they survive restarts and go away only when the widget is
@@ -61,6 +62,8 @@ Right-click the widget → **Configure KTakt…**:
 - **Time format**: system default, 12-hour or 24-hour.
 - **Front clock**: which city the desktop face shows.
 - **Clock face**: digital or analogue.
+- **Show KTakt in the system tray**: show or hide the tray icon, and move the
+  widget between the panel and the tray.
 - **Alarms / Timer**: snooze length, ring volume and the default timer sound.
 
 The clock icon can also live in the notification area; Plasma lists it under
