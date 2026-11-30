@@ -57,11 +57,11 @@ msgstr "Speichern"
 
 #: contents/ui/AlarmPage.qml:105
 msgid "No alarms"
-msgstr "Keine Wecker"
+msgstr "Noch keine Wecker"
 
 #: contents/ui/AlarmPage.qml:114
 msgid "Tap the + button to add an alarm"
-msgstr "Mit + einen Wecker hinzufügen"
+msgstr "Tippe auf +, um einen Wecker hinzuzufügen"
 
 #: contents/ui/ClockApp.qml:34 contents/ui/main.qml:60
 msgid "Clock"
@@ -172,11 +172,11 @@ msgstr "Systemstandard"
 
 #: contents/ui/configGeneral.qml:99
 msgid "12-hour"
-msgstr "12 Stunden"
+msgstr "12-Stunden-Format"
 
 #: contents/ui/configGeneral.qml:106
 msgid "24-hour"
-msgstr "24 Stunden"
+msgstr "24-Stunden-Format"
 
 #: contents/ui/configGeneral.qml:113
 msgid "Front clock:"
@@ -202,8 +202,8 @@ msgstr "Analoge Uhr anzeigen"
 msgid ""
 "The desktop widget shows one clock face; selecting one clears the other."
 msgstr ""
-"Das Desktop-Widget zeigt nur ein Zifferblatt; die Auswahl des einen hebt das "
-"andere auf."
+"Das Desktop-Widget zeigt nur ein Zifferblatt; die Auswahl des einen hebt die "
+"des anderen auf."
 
 #: contents/ui/configGeneral.qml:189
 msgid "Show KTakt in the system tray"
@@ -276,11 +276,11 @@ msgstr[1] "%1 Timer"
 
 #: contents/ui/RingOverlay.qml:97
 msgid "Snooze 5 min"
-msgstr "5 Min. schlummern"
+msgstr "Schlummern (5 Min.)"
 
 #: contents/ui/RingOverlay.qml:98
 msgid "Snooze %1 min"
-msgstr "%1 Min. schlummern"
+msgstr "Schlummern (%1 Min.)"
 
 #: contents/ui/RingOverlay.qml:105 contents/ui/SoundSheet.qml:194
 msgid "Stop"
@@ -340,11 +340,11 @@ msgstr "mp3- oder mp4-Datei wählen…"
 
 #: contents/ui/SoundSheet.qml:402
 msgid "No file selected"
-msgstr "Keine Datei gewählt"
+msgstr "Keine Datei ausgewählt"
 
 #: contents/ui/SoundSheet.qml:431
 msgid "Times to play"
-msgstr "Wiedergaben"
+msgstr "Anzahl Wiedergaben"
 
 #: contents/ui/SoundSheet.qml:446
 msgid "Play indefinitely"
@@ -457,8 +457,8 @@ msgid ""
 "Other timers are still running. Switch to Multiple timers in Settings to see "
 "them."
 msgstr ""
-"Weitere Timer laufen noch. Stelle in den Einstellungen auf „Mehrere Timer“ "
-"um, um sie zu sehen."
+"Es laufen noch weitere Timer. Stelle in den Einstellungen auf „Mehrere Timer“, "
+"um sie zu sehen."
 
 #: contents/ui/TimerPage.qml:383 contents/ui/TimerPage.qml:446
 msgid "New timer"
@@ -490,7 +490,7 @@ msgstr "Werktags"
 
 #: contents/ui/util.js:166
 msgid "Weekends"
-msgstr "Wochenende"
+msgstr "Am Wochenende"
 
 #: contents/ui/util.js:196
 msgid "less than a minute"
@@ -506,7 +506,7 @@ msgstr "Wecker in %1"
 
 #: contents/ui/util.js:261
 msgid "No sound selected"
-msgstr "Kein Ton gewählt"
+msgstr "Kein Ton ausgewählt"
 
 #: contents/ui/util.js:266
 msgid "%1 · loops until Stop or Snooze"
@@ -522,7 +522,7 @@ msgstr "wird %1-mal abgespielt"
 
 #: contents/ui/util.js:271
 msgid "%1 · repeats every %2"
-msgstr "%1 · wiederholt alle %2"
+msgstr "%1 · wiederholt sich alle %2"
 
 #: contents/ui/util.js:344
 msgid "Today"
