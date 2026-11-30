@@ -33,6 +33,11 @@ xgettext --from-code=UTF-8 --language=JavaScript \
     -ktr:1 \
     -o "$pot" contents/ui/*.qml contents/ui/util.js contents/config/*.qml
 
+# xgettext stamps the current time into the header, and msgmerge copies it into
+# every catalog, so each build would dirty the working tree. Drop the field: the
+# same sources then produce byte-identical output.
+sed -i '/^"POT-Creation-Date: /d' "$pot"
+
 for po in "$dir"/*.po; do
     [ -f "$po" ] || continue
     language=$(basename "$po" .po)
