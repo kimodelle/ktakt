@@ -41,14 +41,16 @@ removed.
 
 ## Install
 
+Download **[ktakt-1.2.11.plasmoid](https://github.com/kimodelle/ktakt/releases/download/v1.2.11/ktakt-1.2.11.plasmoid)**
+from the [latest release](https://github.com/kimodelle/ktakt/releases/latest), then
+use **Add Widgets → Get New Widgets → Install Widget From Local File** and add
+**KTakt** to a panel or the desktop.
+
 From a source checkout:
 
 ```sh
 kpackagetool6 --type Plasma/Applet --install .
 ```
-
-Or install a release `.plasmoid` file through **Add Widgets → Get New Widgets →
-Install Widget From Local File**, then add **KTakt** to a panel or the desktop.
 
 Update an existing install after pulling changes:
 
