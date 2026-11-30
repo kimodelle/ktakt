@@ -9,37 +9,6 @@ and stopwatches in one popup, plus a full clock face for the desktop.
 |:---:|:---:|:---:|:---:|:---:|
 | <img src="screenshots/clock.png" width="180" alt="Analogue clock face with a Functions button"> | <img src="screenshots/alarm-editor.png" width="180" alt="Alarm editor with time wheels, weekday repeats, name and sound"> | <img src="screenshots/clock-cities.png" width="180" alt="Home clock with a list of world clocks"> | <img src="screenshots/timer.png" width="180" alt="Timer with keypad, duration ring and sound picker"> | <img src="screenshots/stopwatch.png" width="180" alt="Three stopwatches with start, reset and lap controls"> |
 
-## Features
-
-- **Alarms** — named alarms with weekday repeats, snooze, and a sound of your
-  choice: any installed system notification sound, or an mp3/mp4 file played a
-  set number of times or until you stop it.
-- **Clocks** — a home clock (Berlin by default) and as many world clocks as you
-  like, with rename, remove and reorder. The desktop face can show a different
-  city than the Clock tab.
-- **Timers** — several labeled timers at once, or a single-timer mode. Each
-  timer keeps its own label and finish sound.
-- **Stopwatch** — up to three labeled stopwatches.
-- **Face** — digital or analogue, in 12-hour, 24-hour or system format.
-- **Panel, desktop and system tray** — a compact panel clock whose tooltip
-  shows the time, the next alarm and running timers; a desktop widget with a
-  FUNCTIONS menu; and a system tray icon (toggle it under General settings)
-  that opens the full app without the desktop clock face. Switching the toggle
-  moves the widget between the panel and the tray; the move is applied the next
-  time Plasma starts, so the running shell is never restarted and an open
-  settings window stays put. Right-click menus open Alarms, Timer, Stopwatch
-  and the clock face.
-
-Alarms, timers, stopwatches and world clocks are stored in the applet's Plasma
-configuration, so they survive restarts and go away only when the widget is
-removed.
-
-## Requirements
-
-- KDE Plasma 6.0 or newer (Qt 6, KF6)
-- `kpackagetool6`, shipped with Plasma
-- `python3` and GNU gettext, for the translation check and `make i18n`
-
 ## Install
 
 Download **[ktakt-1.2.12.plasmoid](https://github.com/kimodelle/ktakt/releases/download/v1.2.12/ktakt-1.2.12.plasmoid)**
@@ -74,6 +43,37 @@ kpackagetool6 --type Plasma/Applet --remove io.github.kimodelle.ktakt
 rm -f ~/.config/plasma-workspace/env/ktakt-placement.sh
 rm -rf ~/.local/state/ktakt
 ```
+
+## Features
+
+- **Alarms** — named alarms with weekday repeats, snooze, and a sound of your
+  choice: any installed system notification sound, or an mp3/mp4 file played a
+  set number of times or until you stop it.
+- **Clocks** — a home clock (Berlin by default) and as many world clocks as you
+  like, with rename, remove and reorder. The desktop face can show a different
+  city than the Clock tab.
+- **Timers** — several labeled timers at once, or a single-timer mode. Each
+  timer keeps its own label and finish sound.
+- **Stopwatch** — up to three labeled stopwatches.
+- **Face** — digital or analogue, in 12-hour, 24-hour or system format.
+- **Panel, desktop and system tray** — a compact panel clock whose tooltip
+  shows the time, the next alarm and running timers; a desktop widget with a
+  FUNCTIONS menu; and a system tray icon (toggle it under General settings)
+  that opens the full app without the desktop clock face. Switching the toggle
+  moves the widget between the panel and the tray; the move is applied the next
+  time Plasma starts, so the running shell is never restarted and an open
+  settings window stays put. Right-click menus open Alarms, Timer, Stopwatch
+  and the clock face.
+
+Alarms, timers, stopwatches and world clocks are stored in the applet's Plasma
+configuration, so they survive restarts and go away only when the widget is
+removed.
+
+## Requirements
+
+- KDE Plasma 6.0 or newer (Qt 6, KF6)
+- `kpackagetool6`, shipped with Plasma
+- `python3` and GNU gettext, for the translation check and `make i18n`
 
 ## Configuration
 
