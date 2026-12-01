@@ -1,7 +1,7 @@
 # KTakt — Plasma 6 widget
 
 An Android-Clock-style applet for KDE Plasma 6: alarms, world clocks, timers
-and stopwatches in one popup, plus a full clock face for the desktop.
+and stopwatches in one popup, plus a full clock face for the desktop. Each instance has its own settings so each can have different alarms.
 
 ## Screenshots
 
